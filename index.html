@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OSIS SKB 11 Manggarai</title>
+<meta name="description" content="Website resmi OSIS SKB 11 Manggarai">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link id="fav" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏫%3C/text%3E%3C/svg%3E">
+<style>
+:root{--c1:#00a3a3;--c2:#006d77;--ink:#0d2b2e;--bg:#f3f8f8;--card:#fff;--mut:#587074;--line:#dbe7e8;--glass:rgba(255,255,255,.14);--sh:0 10px 30px rgba(0,60,66,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f4f4;--bg:#0b1415;--card:#142022;--mut:#9ab4b7;--line:#233638;--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+h1,h2,h3,.brand,.btn,.stat b,.eb{font-family:"Poppins","Plus Jakarta Sans",system-ui,sans-serif}
+.ar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ar button{background:none;border:0;color:#e11d48;cursor:pointer;font:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(0,40,46,.55);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}
+.lg{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--c2);display:grid;place-items:center;font-size:12px;font-weight:900;overflow:hidden;flex:none}
+.lg img{width:100%;height:100%;object-fit:contain}
+.links{display:flex;gap:22px}
+.links a{color:#e6ffff;text-decoration:none;font-size:14px;font-weight:600;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+#bg{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:820px){#bg{display:block}.links{display:none;position:absolute;top:62px;left:0;right:0;background:rgba(0,40,46,.96);flex-direction:column;padding:14px 20px;gap:12px}.links.on{display:flex}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:150px 0 90px;background:linear-gradient(135deg,#003f47,#00757f 55%,#0b9a9a)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:fl 12s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#1fe0d0;top:-80px;right:-60px}
+.b2{width:300px;height:300px;background:#f77f9e;bottom:-90px;left:-40px;animation-delay:-5s;opacity:.35}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.15)}}
+.hero .w{position:relative;text-align:center}
+.hlogo{width:116px;height:116px;margin:0 auto 20px;border-radius:50%;background:#fff;color:var(--c2);display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 0 0 8px rgba(255,255,255,.2),0 20px 40px rgba(0,0,0,.3);overflow:hidden}
+.hlogo img{width:100%;height:100%;object-fit:contain}
+.hero h1{margin:0;font-size:clamp(34px,7vw,64px);line-height:1.1;letter-spacing:-1px}
+.hero p{max-width:620px;margin:14px auto 28px;font-size:18px;opacity:.92}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.bw{background:#fff;color:var(--c2)}.bg2{background:var(--glass);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:50px}
+.stat{background:var(--glass);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:30px}.stat span{font-size:13px;opacity:.85}
+/* sections */
+section{padding:80px 0 0}
+.eb{color:var(--c1);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{margin:4px 0 28px;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.misi{list-style:none;padding:0;margin:0;counter-reset:m}
+.misi li{counter-increment:m;display:flex;gap:12px;margin-bottom:12px}
+.misi li:before{content:counter(m);flex:none;width:28px;height:28px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+/* org */
+.org{display:flex;flex-direction:column;align-items:center;gap:18px}
+.r{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.n{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 22px;text-align:center;min-width:180px;box-shadow:var(--sh);position:relative}
+.n:before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:2px dashed var(--line)}
+.org .r:first-child .n:before{display:none}
+.av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:grid;place-items:center;font-weight:800}
+.n small{display:block;color:var(--mut)}
+/* timeline */
+.tl{border-left:3px solid var(--c1);margin-left:10px;padding-left:26px}
+.ti{position:relative;margin-bottom:22px}
+.ti:before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c1)}
+.tag{display:inline-block;background:var(--c1);color:#fff;font-size:12px;font-weight:700;padding:2px 12px;border-radius:99px}
+/* gallery */
+.gal{columns:3 220px;column-gap:14px}
+.gi{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative;box-shadow:var(--sh)}
+.gi img{width:100%;display:block;transition:transform .4s}.gi:hover img{transform:scale(1.06)}
+.ph{display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;min-height:160px;cursor:default}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:90;padding:20px}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:12px}
+/* instagram */
+.ig{position:relative;overflow:hidden;border-radius:30px;color:#fff;padding:44px 30px;background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4 80%,#405de6);box-shadow:0 20px 50px rgba(225,48,108,.3);display:grid;gap:24px;grid-template-columns:1.2fr 1fr;align-items:center}
+@media(max-width:760px){.ig{grid-template-columns:1fr;text-align:center}}
+.ig h2{color:#fff;margin:0 0 8px}
+.ig .h{font-size:22px;font-weight:800}
+.ig .btn{background:#fff;color:#c13584;margin-top:10px}
+.mock{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:24px;padding:18px;max-width:300px;margin:auto;width:100%}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:14px;text-align:left}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mg i{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.3);background-size:cover;background-position:center}
+/* form */
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c1)}
+.sub{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.note{font-size:13px;color:var(--mut)}
+footer{margin-top:90px;background:#00353b;color:#cfeeee;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit;text-decoration:underline}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+/* settings */
+#st{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+#st.on{display:flex}
+.pn{background:var(--card);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:24px;padding:26px}
+.pn h3{margin:0 0 4px}
+.pn .f{margin-top:14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.th{position:relative;width:64px;height:64px;border-radius:10px;background:#ccc center/cover}
+.th b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e11d48;color:#fff;font-size:12px;display:grid;place-items:center;cursor:pointer}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.row .btn{padding:11px 20px}
+.gr{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="w">
+<a class="brand" href="#top"><span class="lg" data-logo>OSIS</span><span data-t="title">OSIS</span></a>
+<button id="bg" aria-label="Menu">☰</button>
+<div class="links" id="lk"><a href="#visi">Visi &amp; Misi</a><a href="#struktur">Struktur</a><a href="#kegiatan">Kegiatan</a><a href="#dokumentasi">Dokumentasi</a><a href="#instagram">Instagram</a><a href="#aduan">Aduan</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="w">
+<div class="hlogo" data-logo>OSIS</div>
+<h1 data-t="title">OSIS SKB 11 Manggarai</h1>
+<p data-t="tagline"></p>
+<div class="btns"><a class="btn bw" href="#aduan">Sampaikan Aduan</a><a class="btn bg2" href="#instagram">Ikuti Instagram</a></div>
+<div class="stats"><div class="stat"><b>6</b><span>Seksi Kegiatan</span></div><div class="stat"><b>20+</b><span>Program Kerja</span></div><div class="stat"><b>100%</b><span>Aspirasi Didengar</span></div></div>
+</div>
+</header>
+
+<main class="w">
+<section id="visi" class="rv"><div class="eb">Tentang Kami</div><h2>Visi &amp; Misi</h2>
+<div class="g">
+<div class="card"><div class="ico">🎯</div><h3>Visi</h3><p>Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.</p></div>
+<div class="card" style="grid-column:span 2;min-width:min(100%,300px)"><div class="ico">🚀</div><h3>Misi</h3>
+<ul class="misi"><li>Menumbuhkan semangat kebersamaan dan disiplin siswa.</li><li>Menyelenggarakan kegiatan yang positif dan bermanfaat.</li><li>Menampung dan menindaklanjuti aspirasi siswa.</li><li>Menjalin kerja sama dengan guru dan pihak sekolah.</li><li>Mengembangkan bakat dan minat siswa.</li></ul></div>
+</div></section>
+
+<section id="struktur" class="rv"><div class="eb">Pengurus</div><h2>Struktur Organisasi</h2>
+<div class="org">
+<div class="r"><div class="n"><div class="av">P</div><b>Nama Pembina</b><small>Pembina OSIS</small></div></div>
+<div class="r"><div class="n"><div class="av">K</div><b>Nama Ketua</b><small>Ketua OSIS</small></div><div class="n"><div class="av">W1</div><b>Nama Wakil 1</b><small>Wakil Ketua 1</small></div><div class="n"><div class="av">W2</div><b>Nama Wakil 2</b><small>Wakil Ketua 2</small></div></div>
+<div class="r"><div class="n"><div class="av">S</div><b>Nama</b><small>Sekretaris</small></div><div class="n"><div class="av">B</div><b>Nama</b><small>Bendahara</small></div></div>
+<div class="r"><div class="n"><div class="av">1</div><b>Nama</b><small>Sie Keagamaan</small></div><div class="n"><div class="av">2</div><b>Nama</b><small>Sie Olahraga</small></div><div class="n"><div class="av">3</div><b>Nama</b><small>Sie Sastra</small></div><div class="n"><div class="av">4</div><b>Nama</b><small>Sie Humas</small></div></div>
+</div></section>
+
+<section id="kegiatan" class="rv"><div class="eb">Program Kerja</div><h2>Kegiatan</h2>
+<div class="tl" id="tl"></div></section>
+
+<section id="dokumentasi" class="rv"><div class="eb">Galeri</div><h2>Dokumentasi</h2><div class="gal" id="gal"></div></section>
+
+<section id="instagram" class="rv"><div class="ig">
+<div><div class="eb" style="color:#fff;opacity:.9">Media Sosial</div><h2>Ikuti kami di Instagram</h2>
+<div class="h" id="igh">@osis</div><p>Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.</p>
+<a class="btn" id="igl" target="_blank" rel="noopener" href="#">Kunjungi Instagram →</a></div>
+<div class="mock"><div class="mh"><span class="lg" data-logo>OSIS</span><span id="igh2">@osis</span></div><div class="mg" id="mg"></div></div>
+</div></section>
+
+<section id="aduan" class="rv"><div class="eb">Suara Siswa</div><h2>Halaman Aduan</h2>
+<div class="card"><form id="f">
+<div><label>Nama (boleh dikosongkan)<input id="an" placeholder="Anonim"></label></div>
+<div><label>Kategori<select id="ak"><option>Saran</option><option>Fasilitas Sekolah</option><option>Kegiatan OSIS</option><option>Perundungan / Masalah Pribadi</option><option>Lainnya</option></select></label></div>
+<div><label>Isi aduan<textarea id="am" rows="5" required placeholder="Tulis aduan atau aspirasimu di sini..."></textarea></label></div>
+<button class="btn sub" type="submit">Kirim Aduan</button>
+<p class="note" id="as">Aduan hanya dapat dibaca oleh admin OSIS.</p>
+</form></div></section>
+</main>
+
+<footer>© 2026 <span data-t="title"></span>. <a href="/admin.html" style="color:#7fe0e0">Admin</a></footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],
+acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
+var C=JSON.parse(JSON.stringify(CONFIG));
+var $=function(i){return document.getElementById(i)};
+function drawActs(){var t=$("tl");t.innerHTML="";C.acts.forEach(function(a){var d=document.createElement("div");d.className="ti";var g=document.createElement("span");g.className="tag";g.textContent=a.tgl;var h=document.createElement("h3");h.textContent=a.judul;var p=document.createElement("p");p.textContent=a.isi;d.append(g,h,p);t.appendChild(d)})}
+function render(){
+document.title=C.title;drawActs();
+document.querySelectorAll("[data-t=title]").forEach(function(e){e.textContent=C.title});
+document.querySelectorAll("[data-t=tagline]").forEach(function(e){e.textContent=C.tagline});
+document.querySelectorAll("[data-logo]").forEach(function(e){e.innerHTML=C.logo?'<img alt="Logo OSIS" src="'+C.logo+'">':"OSIS"});
+if(C.logo)$("fav").href=C.logo;
+$("igh").textContent="@"+C.ig;$("igh2").textContent="@"+C.ig;$("igl").href="https://instagram.com/"+C.ig;
+var g=$("gal");g.innerHTML="";
+if(C.photos.length){C.photos.forEach(function(p){var d=document.createElement("div");d.className="gi";d.innerHTML='<img loading="lazy" alt="Dokumentasi OSIS" src="'+p+'">';d.onclick=function(){$("lb").firstChild.src=p;$("lb").classList.add("on")};g.appendChild(d)})}
+else{[["Pelantikan","#0b6e6e,#2aa6a6",190],["Bakti Sosial","#1b2a7a,#3b5fc4",240],["Lomba","#7a4b1b,#d08a3b",160],["Pentas Seni","#8a1b5a,#e1306c",220],["Rapat Kerja","#0b6e6e,#1fe0d0",180],["Class Meeting","#3a1b7a,#833ab4",200]].forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
+var m=$("mg");m.innerHTML="";for(var i=0;i<6;i++){var e=document.createElement("i");if(C.photos[i])e.style.backgroundImage="url("+C.photos[i]+")";m.appendChild(e)}
+}
+fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){
+if(d.site){Object.assign(C,d.site)}
+C.photos=(d.photos||[]).map(function(id){return "/api/app?a=photo&id="+id});render()}).catch(function(){});
+$("lb").onclick=function(){this.classList.remove("on")};
+$("bg").onclick=function(){$("lk").classList.toggle("on")};
+$("lk").onclick=function(){this.classList.remove("on")};
+$("f").onsubmit=function(e){e.preventDefault();var b=e.target.querySelector("button"),s=$("as");b.disabled=true;s.textContent="Mengirim...";
+fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"aduan",nama:$("an").value,kat:$("ak").value,isi:$("am").value})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal mengirim");return j})})
+.then(function(){s.textContent="Aduan terkirim. Terima kasih!";$("f").reset()})
+.catch(function(x){s.textContent="Gagal: "+x.message}).then(function(){b.disabled=false})};
+var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting)x.target.classList.add("in")})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+render();
+</script>
+
+</body>
+</html>

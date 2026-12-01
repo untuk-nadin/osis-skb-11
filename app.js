@@ -1,0 +1,85 @@
+// Vercel serverless function. Database: Upstash Redis (REST), no npm packages needed.
+const U = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const T = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+
+async function R(...c) {
+  const r = await fetch(U, { method: "POST", headers: { Authorization: "Bearer " + T }, body: JSON.stringify(c) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j.result;
+}
+const get = async (k, d) => { const v = await R("GET", k); return v ? JSON.parse(v) : d; };
+const set = (k, v) => R("SET", k, JSON.stringify(v));
+const S = (v, n) => String(v || "").slice(0, n);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+module.exports = async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    if (!U || !T) return res.status(500).json({ error: "Database belum terhubung" });
+    const q = req.query || {};
+    const b = req.body && typeof req.body === "object" ? req.body : {};
+    const a = q.a || b.a;
+    const admin = !!process.env.ADMIN_PASSWORD && req.headers["x-admin"] === process.env.ADMIN_PASSWORD;
+
+    if (req.method === "GET") {
+      if (a === "site") return res.json({ site: await get("osis:site", null), photos: await get("osis:photos", []) });
+      if (a === "photo") {
+        const d = await R("GET", "osis:ph:" + S(q.id, 40));
+        const m = d && /^data:(image\/[\w+.-]+);base64,(.+)$/.exec(d);
+        if (!m) return res.status(404).end();
+        res.setHeader("Content-Type", m[1]);
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        return res.end(Buffer.from(m[2], "base64"));
+      }
+      return res.status(400).json({ error: "Permintaan tidak valid" });
+    }
+
+    // Public: kirim aduan (hanya bisa dibaca admin)
+    if (a === "aduan") {
+      const isi = S(b.isi, 2000).trim();
+      if (!isi) return res.status(400).json({ error: "Isi aduan kosong" });
+      const l = await get("osis:aduan", []);
+      l.unshift({ id: uid(), t: Date.now(), nama: S(b.nama, 80) || "Anonim", kat: S(b.kat, 60), isi });
+      await set("osis:aduan", l.slice(0, 500));
+      return res.json({ ok: 1 });
+    }
+
+    // Admin only
+    if (!admin) return res.status(401).json({ error: "Password salah" });
+    if (a === "login") return res.json({ ok: 1 });
+
+    if (a === "save") {
+      const s = b.site || {};
+      const acts = (Array.isArray(s.acts) ? s.acts : []).slice(0, 60).map(x => ({ tgl: S(x.tgl, 40), judul: S(x.judul, 120), isi: S(x.isi, 500) }));
+      const logo = typeof s.logo === "string" && /^data:image\//.test(s.logo) && s.logo.length < 400000 ? s.logo : "";
+      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts });
+      return res.json({ ok: 1 });
+    }
+    if (a === "addphoto") {
+      const img = String(b.img || "");
+      if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 700000) return res.status(400).json({ error: "Foto tidak valid atau terlalu besar" });
+      const id = uid();
+      await R("SET", "osis:ph:" + id, img);
+      const p = await get("osis:photos", []);
+      p.unshift(id);
+      await set("osis:photos", p.slice(0, 80));
+      return res.json({ ok: 1, id });
+    }
+    if (a === "delphoto") {
+      const id = S(b.id, 40);
+      await set("osis:photos", (await get("osis:photos", [])).filter(x => x !== id));
+      await R("DEL", "osis:ph:" + id);
+      return res.json({ ok: 1 });
+    }
+    if (a === "aduanlist") return res.json({ list: await get("osis:aduan", []) });
+    if (a === "deladuan") {
+      const id = S(b.id, 40);
+      await set("osis:aduan", (await get("osis:aduan", [])).filter(x => x.id !== id));
+      return res.json({ ok: 1 });
+    }
+    return res.status(400).json({ error: "Aksi tidak dikenal" });
+  } catch (e) {
+    return res.status(500).json({ error: String(e.message || e) });
+  }
+};
