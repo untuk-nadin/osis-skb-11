@@ -77,6 +77,7 @@ h2{margin:4px 0 28px;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
 .gi{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative;box-shadow:var(--sh)}
 .gi img{width:100%;display:block;transition:transform .4s}.gi:hover img{transform:scale(1.06)}
 .ph{display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;min-height:160px;cursor:default}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:700;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:90;padding:20px}
 #lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:12px}
 /* instagram */
@@ -169,7 +170,7 @@ footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit
 <div id="lb"><img alt=""></div>
 
 <script>
-var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],members:[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}],
+var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],tiles:["Pelantikan","Bakti Sosial","Lomba","Pentas Seni","Rapat Kerja","Class Meeting"],captions:{},members:[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}],
 acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
 var C=JSON.parse(JSON.stringify(CONFIG));
 var $=function(i){return document.getElementById(i)};
@@ -183,13 +184,13 @@ document.querySelectorAll("[data-logo]").forEach(function(e){e.innerHTML=C.logo?
 if(C.logo)$("fav").href=C.logo;
 $("igh").textContent="@"+C.ig;$("igh2").textContent="@"+C.ig;$("igl").href="https://instagram.com/"+C.ig;
 var g=$("gal");g.innerHTML="";
-if(C.photos.length){C.photos.forEach(function(p){var d=document.createElement("div");d.className="gi";d.innerHTML='<img loading="lazy" alt="Dokumentasi OSIS" src="'+p+'">';d.onclick=function(){$("lb").firstChild.src=p;$("lb").classList.add("on")};g.appendChild(d)})}
-else{[["Pelantikan","#0b6e6e,#2aa6a6",190],["Lomba","#7a4b1b,#d08a3b",160],["Maulid Nabi","#8a1b5a,#e1306c",220],["Hari Guru Nasional","#0b6e6e,#1fe0d0",180]].forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
+if(C.photos.length){C.photos.forEach(function(p,i){var d=document.createElement("div");d.className="gi";d.innerHTML='<img loading="lazy" alt="Dokumentasi OSIS" src="'+p+'">';var cp=(C.captions||{})[(C.photoIds||[])[i]];if(cp){var sp=document.createElement("span");sp.className="cap";sp.textContent=cp;d.appendChild(sp)}d.onclick=function(){$("lb").firstChild.src=p;$("lb").classList.add("on")};g.appendChild(d)})}
+else{var PAL=[["#0b6e6e,#2aa6a6",190],["#1b2a7a,#3b5fc4",240],["#7a4b1b,#d08a3b",160],["#8a1b5a,#e1306c",220],["#0b6e6e,#1fe0d0",180],["#3a1b7a,#833ab4",200]];C.tiles.map(function(t,i){return [t].concat(PAL[i%6])}).forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
 var m=$("mg");m.innerHTML="";for(var i=0;i<6;i++){var e=document.createElement("i");if(C.photos[i])e.style.backgroundImage="url("+C.photos[i]+")";m.appendChild(e)}
 }
 fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){
 if(d.site){Object.assign(C,d.site)}
-C.photos=(d.photos||[]).map(function(id){return "/api/app?a=photo&id="+id});render()}).catch(function(){});
+C.photoIds=d.photos||[];C.photos=(d.photos||[]).map(function(id){return "/api/app?a=photo&id="+id});render()}).catch(function(){});
 $("lb").onclick=function(){this.classList.remove("on")};
 $("bg").onclick=function(){$("lk").classList.toggle("on")};
 $("lk").onclick=function(){this.classList.remove("on")};
