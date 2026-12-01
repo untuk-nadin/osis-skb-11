@@ -54,7 +54,13 @@ module.exports = async (req, res) => {
       const acts = (Array.isArray(s.acts) ? s.acts : []).slice(0, 60).map(x => ({ tgl: S(x.tgl, 40), judul: S(x.judul, 120), isi: S(x.isi, 500) }));
       const logo = typeof s.logo === "string" && /^data:image\//.test(s.logo) && s.logo.length < 400000 ? s.logo : "";
       const members = Array.isArray(s.members) ? s.members.slice(0, 80).map(x => ({ nama: S(x.nama, 80), jabatan: S(x.jabatan, 60), baris: Math.min(5, Math.max(1, parseInt(x.baris) || 4)), foto: typeof x.foto === "string" && /^data:image\//.test(x.foto) && x.foto.length < 60000 ? x.foto : "" })) : undefined;
-      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members });
+      const tiles = Array.isArray(s.tiles) ? s.tiles.slice(0, 24).map(t => S(t, 40)) : undefined;
+      let captions;
+      if (s.captions && typeof s.captions === "object") {
+        captions = {};
+        Object.keys(s.captions).slice(0, 120).forEach(k => { const v = S(s.captions[k], 80); if (v) captions[S(k, 40)] = v; });
+      }
+      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members, tiles, captions });
       return res.json({ ok: 1 });
     }
     if (a === "addphoto") {
