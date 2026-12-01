@@ -184,7 +184,7 @@ if(C.logo)$("fav").href=C.logo;
 $("igh").textContent="@"+C.ig;$("igh2").textContent="@"+C.ig;$("igl").href="https://instagram.com/"+C.ig;
 var g=$("gal");g.innerHTML="";
 if(C.photos.length){C.photos.forEach(function(p){var d=document.createElement("div");d.className="gi";d.innerHTML='<img loading="lazy" alt="Dokumentasi OSIS" src="'+p+'">';d.onclick=function(){$("lb").firstChild.src=p;$("lb").classList.add("on")};g.appendChild(d)})}
-else{[["Pelantikan","#0b6e6e,#2aa6a6",190],["Bakti Sosial","#1b2a7a,#3b5fc4",240],["Lomba","#7a4b1b,#d08a3b",160],["Pentas Seni","#8a1b5a,#e1306c",220],["Rapat Kerja","#0b6e6e,#1fe0d0",180],["Class Meeting","#3a1b7a,#833ab4",200]].forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
+else{[["Pelantikan","#0b6e6e,#2aa6a6",190],["Lomba","#7a4b1b,#d08a3b",160],["Maulid Nabi","#8a1b5a,#e1306c",220],["Hari Guru Nasional","#0b6e6e,#1fe0d0",180]].forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
 var m=$("mg");m.innerHTML="";for(var i=0;i<6;i++){var e=document.createElement("i");if(C.photos[i])e.style.backgroundImage="url("+C.photos[i]+")";m.appendChild(e)}
 }
 fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){
