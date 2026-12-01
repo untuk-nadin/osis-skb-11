@@ -53,7 +53,8 @@ module.exports = async (req, res) => {
       const s = b.site || {};
       const acts = (Array.isArray(s.acts) ? s.acts : []).slice(0, 60).map(x => ({ tgl: S(x.tgl, 40), judul: S(x.judul, 120), isi: S(x.isi, 500) }));
       const logo = typeof s.logo === "string" && /^data:image\//.test(s.logo) && s.logo.length < 400000 ? s.logo : "";
-      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts });
+      const members = Array.isArray(s.members) ? s.members.slice(0, 80).map(x => ({ nama: S(x.nama, 80), jabatan: S(x.jabatan, 60), baris: Math.min(5, Math.max(1, parseInt(x.baris) || 4)), foto: typeof x.foto === "string" && /^data:image\//.test(x.foto) && x.foto.length < 60000 ? x.foto : "" })) : undefined;
+      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members });
       return res.json({ ok: 1 });
     }
     if (a === "addphoto") {
