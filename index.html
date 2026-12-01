@@ -140,12 +140,7 @@ footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit
 </div></section>
 
 <section id="struktur" class="rv"><div class="eb">Pengurus</div><h2>Struktur Organisasi</h2>
-<div class="org">
-<div class="r"><div class="n"><div class="av">P</div><b>Nama Pembina</b><small>Pembina OSIS</small></div></div>
-<div class="r"><div class="n"><div class="av">K</div><b>Nama Ketua</b><small>Ketua OSIS</small></div><div class="n"><div class="av">W1</div><b>Nama Wakil 1</b><small>Wakil Ketua 1</small></div><div class="n"><div class="av">W2</div><b>Nama Wakil 2</b><small>Wakil Ketua 2</small></div></div>
-<div class="r"><div class="n"><div class="av">S</div><b>Nama</b><small>Sekretaris</small></div><div class="n"><div class="av">B</div><b>Nama</b><small>Bendahara</small></div></div>
-<div class="r"><div class="n"><div class="av">1</div><b>Nama</b><small>Sie Keagamaan</small></div><div class="n"><div class="av">2</div><b>Nama</b><small>Sie Olahraga</small></div><div class="n"><div class="av">3</div><b>Nama</b><small>Sie Sastra</small></div><div class="n"><div class="av">4</div><b>Nama</b><small>Sie Humas</small></div></div>
-</div></section>
+<div class="org" id="org"></div></section>
 
 <section id="kegiatan" class="rv"><div class="eb">Program Kerja</div><h2>Kegiatan</h2>
 <div class="tl" id="tl"></div></section>
@@ -174,13 +169,14 @@ footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit
 <div id="lb"><img alt=""></div>
 
 <script>
-var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],
+var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],members:[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}],
 acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
 var C=JSON.parse(JSON.stringify(CONFIG));
 var $=function(i){return document.getElementById(i)};
 function drawActs(){var t=$("tl");t.innerHTML="";C.acts.forEach(function(a){var d=document.createElement("div");d.className="ti";var g=document.createElement("span");g.className="tag";g.textContent=a.tgl;var h=document.createElement("h3");h.textContent=a.judul;var p=document.createElement("p");p.textContent=a.isi;d.append(g,h,p);t.appendChild(d)})}
+function drawOrg(){var o=$("org");o.innerHTML="";[1,2,3,4,5].forEach(function(b){var m=C.members.filter(function(x){return x.baris==b});if(!m.length)return;var r=document.createElement("div");r.className="r";m.forEach(function(x){var n=document.createElement("div");n.className="n";var a=document.createElement("div");a.className="av";if(x.foto){var im=document.createElement("img");im.src=x.foto;im.alt="";im.style.cssText="width:100%;height:100%;object-fit:cover";a.appendChild(im);a.style.overflow="hidden"}else a.textContent=(x.nama||"?").trim().charAt(0).toUpperCase();var bb=document.createElement("b");bb.textContent=x.nama;var sm=document.createElement("small");sm.textContent=x.jabatan;n.append(a,bb,sm);r.appendChild(n)});o.appendChild(r)})}
 function render(){
-document.title=C.title;drawActs();
+document.title=C.title;drawActs();drawOrg();
 document.querySelectorAll("[data-t=title]").forEach(function(e){e.textContent=C.title});
 document.querySelectorAll("[data-t=tagline]").forEach(function(e){e.textContent=C.tagline});
 document.querySelectorAll("[data-logo]").forEach(function(e){e.innerHTML=C.logo?'<img alt="Logo OSIS" src="'+C.logo+'">':"OSIS"});
