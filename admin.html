@@ -51,7 +51,7 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <div id="app" style="display:none">
 <header><h1>Panel Admin OSIS</h1><div><a class="bt g" href="/" target="_blank">Lihat Situs</a> <button class="bt g" id="out">Keluar</button></div></header>
 <div class="w">
-<div class="tabs"><button class="bt on" data-p="p1">Umum</button><button class="bt" data-p="p2">Agenda &amp; Kegiatan</button><button class="bt" data-p="p3">Dokumentasi</button><button class="bt" data-p="p4">Aduan</button></div>
+<div class="tabs"><button class="bt on" data-p="p1">Umum</button><button class="bt" data-p="p2">Agenda &amp; Kegiatan</button><button class="bt" data-p="p5">Anggota</button><button class="bt" data-p="p3">Dokumentasi</button><button class="bt" data-p="p4">Aduan</button></div>
 
 <div class="p on" id="p1"><div class="card">
 <label>Nama OSIS<input id="g_t"></label>
@@ -66,6 +66,9 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <div class="p" id="p2"><div class="card"><div id="al"></div>
 <button class="bt g" id="aa">+ Tambah kegiatan</button> <button class="bt sv">Simpan</button></div></div>
 
+<div class="p" id="p5"><div class="card"><div id="ml"></div>
+<button class="bt g" id="ma">+ Tambah anggota</button> <button class="bt sv">Simpan</button></div></div>
+
 <div class="p" id="p3"><div class="card">
 <label>Unggah foto (boleh banyak sekaligus)<input id="ph_f" type="file" accept="image/*" multiple></label>
 <div class="ph" id="ph"></div></div></div>
@@ -77,6 +80,7 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <script>
 var $=function(i){return document.getElementById(i)},PW="",photos=[],
 site={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
+var DEFM=[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}];site.members=DEFM.slice();
 function api(b){return fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json","x-admin":PW},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal");return j})})}
 function msg(t,bad){var m=$("msg");m.textContent=t;m.style.background=bad?"#e11d48":"#0b8a5a";m.style.opacity=1;clearTimeout(msg.t);msg.t=setTimeout(function(){m.style.opacity=0},3200)}
 function el(t,p,k){var e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(function(c){e.append(c)});return e}
@@ -88,8 +92,8 @@ $("out").onclick=function(){try{sessionStorage.removeItem("pw")}catch(x){}locati
 try{var sp=sessionStorage.getItem("pw");if(sp){PW=sp;api({a:"login"}).then(start).catch(function(){})}}catch(x){}
 
 function start(){$("lg").style.display="none";$("app").style.display="block";
-fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd()})}
-function draw(){$("g_t").value=site.title;$("g_g").value=site.tagline;$("g_i").value=site.ig;logo();acts();drawPh()}
+fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(loadAd,30000)})}
+function draw(){$("g_t").value=site.title;$("g_g").value=site.tagline;$("g_i").value=site.ig;logo();acts();members();drawPh()}
 function logo(){var p=$("g_p");p.style.display=site.logo?"block":"none";p.src=site.logo||""}
 $("g_t").oninput=function(){site.title=this.value};$("g_g").oninput=function(){site.tagline=this.value};$("g_i").oninput=function(){site.ig=this.value};
 $("g_l").onchange=function(e){var f=e.target.files[0];if(f)shrink(f,300,true).then(function(d){site.logo=d;logo();msg("Logo dipilih. Klik Simpan.")})};
@@ -100,14 +104,24 @@ l.appendChild(el("div",{className:"it"},[inp("Waktu (mis. Maret 2026)",a.tgl,fun
 el("div",{className:"ro"},[el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.acts.splice(i,1);acts()}})])]))})}
 $("aa").onclick=function(){site.acts.push({tgl:"",judul:"",isi:""});acts()};
 document.querySelectorAll(".sv").forEach(function(b){b.onclick=function(){api({a:"save",site:site}).then(function(){msg("Tersimpan ✓")}).catch(function(x){msg(x.message,1)})}});
+var BR=[[1,"Pembina"],[2,"Pimpinan (Ketua & Wakil)"],[3,"Sekretariat"],[4,"Seksi"],[5,"Anggota lain"]];
+function members(){var l=$("ml");l.innerHTML="";site.members.forEach(function(m,i){
+var sel=el("select",{});BR.forEach(function(b){sel.appendChild(el("option",{value:b[0],textContent:b[1],selected:b[0]==m.baris}))});sel.onchange=function(){m.baris=+sel.value};
+var im=el("img",{className:"lgp",alt:""});if(m.foto)im.src=m.foto;else im.style.display="none";
+var fi=el("input",{type:"file",accept:"image/*"});fi.onchange=function(){var f=fi.files[0];if(f)shrink(f,200,false).then(function(d){m.foto=d;members()})};
+var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.members.length)return;var t=site.members[i];site.members[i]=site.members[j];site.members[j]=t;members()}};
+l.appendChild(el("div",{className:"it"},[inp("Nama",m.nama,function(v){m.nama=v}),inp("Jabatan (mis. Sekretaris)",m.jabatan,function(v){m.jabatan=v}),
+el("label",{textContent:"Kelompok baris di struktur"},[sel]),el("label",{textContent:"Foto (opsional)"},[fi]),im,
+el("div",{className:"ro"},[el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.members.splice(i,1);members()}})])]))})}
+$("ma").onclick=function(){site.members.push({nama:"",jabatan:"",baris:4,foto:""});members()};
 function drawPh(){var g=$("ph");g.innerHTML="";photos.forEach(function(id){g.appendChild(el("div",{},[el("img",{src:"/api/app?a=photo&id="+id,alt:""}),el("b",{textContent:"×",onclick:function(){if(!confirm("Hapus foto ini?"))return;api({a:"delphoto",id:id}).then(function(){photos=photos.filter(function(x){return x!==id});drawPh()}).catch(function(x){msg(x.message,1)})}})]))})}
 $("ph_f").onchange=function(e){var fs=Array.prototype.slice.call(e.target.files);e.target.value="";
 fs.reduce(function(p,f){return p.then(function(){return shrink(f,900,false)}).then(function(d){return api({a:"addphoto",img:d})}).then(function(r){photos.unshift(r.id);drawPh();msg("Foto terunggah ✓")}).catch(function(x){msg(x.message,1)})},Promise.resolve())};
-function loadAd(){api({a:"aduanlist"}).then(function(r){var b=$("ad");b.innerHTML="";if(!r.list.length)b.appendChild(el("p",{className:"card",textContent:"Belum ada aduan."}));
+function loadAd(){api({a:"aduanlist"}).then(function(r){document.querySelector("[data-p=p4]").textContent="Aduan ("+r.list.length+")";var b=$("ad");b.innerHTML="";if(!r.list.length)b.appendChild(el("p",{className:"card",textContent:"Belum ada aduan."}));
 r.list.forEach(function(x){b.appendChild(el("div",{className:"card ad"},[el("b",{textContent:x.nama+" · "+x.kat}),el("br"),el("small",{textContent:new Date(x.t).toLocaleString("id-ID")}),el("p",{textContent:x.isi}),
 el("button",{className:"bt r",textContent:"Hapus",onclick:function(){if(confirm("Hapus aduan ini?"))api({a:"deladuan",id:x.id}).then(loadAd)}})]))})}).catch(function(x){msg(x.message,1)})}
 $("ar").onclick=loadAd;
-document.querySelectorAll(".tabs .bt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs .bt").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".p").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.p).classList.add("on")}});
+document.querySelectorAll(".tabs .bt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs .bt").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".p").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.p).classList.add("on");if(b.dataset.p==="p4")loadAd()}});
 </script>
 </body>
 </html>
