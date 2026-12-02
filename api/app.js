@@ -40,9 +40,20 @@ module.exports = async (req, res) => {
       const isi = S(b.isi, 2000).trim();
       if (!isi) return res.status(400).json({ error: "Isi aduan kosong" });
       const l = await get("osis:aduan", []);
-      l.unshift({ id: uid(), t: Date.now(), nama: S(b.nama, 80) || "Anonim", kat: S(b.kat, 60), isi });
+      const al = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let kode = "";
+      for (let i = 0; i < 6; i++) kode += al[Math.floor(Math.random() * al.length)];
+      l.unshift({ id: uid(), kode, t: Date.now(), nama: S(b.nama, 80) || "Anonim", kat: S(b.kat, 60), isi });
       await set("osis:aduan", l.slice(0, 500));
-      return res.json({ ok: 1 });
+      return res.json({ ok: 1, kode });
+    }
+
+    // Public: cek balasan memakai kode aduan
+    if (a === "cek") {
+      const k = S(b.kode, 12).trim().toUpperCase();
+      const x = k && (await get("osis:aduan", [])).find(y => y.kode === k);
+      if (!x) return res.status(404).json({ error: "Kode aduan tidak ditemukan" });
+      return res.json({ kat: x.kat, isi: x.isi, t: x.t, balasan: x.balasan || "", tb: x.tb || 0 });
     }
 
     // Admin only
@@ -77,6 +88,15 @@ module.exports = async (req, res) => {
       const id = S(b.id, 40);
       await set("osis:photos", (await get("osis:photos", [])).filter(x => x !== id));
       await R("DEL", "osis:ph:" + id);
+      return res.json({ ok: 1 });
+    }
+    if (a === "reply") {
+      const l = await get("osis:aduan", []);
+      const x = l.find(y => y.id === S(b.id, 40));
+      if (!x) return res.status(404).json({ error: "Aduan tidak ditemukan" });
+      x.balasan = S(b.balasan, 2000).trim();
+      x.tb = x.balasan ? Date.now() : 0;
+      await set("osis:aduan", l);
       return res.json({ ok: 1 });
     }
     if (a === "aduanlist") return res.json({ list: await get("osis:aduan", []) });
