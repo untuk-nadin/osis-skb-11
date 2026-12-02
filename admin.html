@@ -3,135 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Panel Admin OSIS</title>
+<title>OSIS SKB 11 Manggarai</title>
+<meta name="description" content="Website resmi OSIS SKB 11 Manggarai">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link id="fav" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏫%3C/text%3E%3C/svg%3E">
 <style>
-:root{--c1:#00a3a3;--c2:#006d77;--ink:#0d2b2e;--bg:#f3f8f8;--card:#fff;--mut:#587074;--line:#dbe7e8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--ink:#e8f4f4;--bg:#0b1415;--card:#142022;--mut:#9ab4b7;--line:#233638;color-scheme:dark}}
+:root{--c1:#00a3a3;--c2:#006d77;--ink:#0d2b2e;--bg:#f3f8f8;--card:#fff;--mut:#587074;--line:#dbe7e8;--glass:rgba(255,255,255,.14);--sh:0 10px 30px rgba(0,60,66,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f4f4;--bg:#0b1415;--card:#142022;--mut:#9ab4b7;--line:#233638;--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
-h1,h2,h3,.bt{font-family:"Poppins","Plus Jakarta Sans",sans-serif}
-header{background:linear-gradient(135deg,#003f47,#00757f);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header h1{margin:0;font-size:20px}
-.w{max-width:860px;margin:0 auto;padding:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
-textarea{resize:vertical}
-label{font-weight:600;font-size:14px;display:block;margin-top:12px}
-.bt{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
-.bt.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.bt.r{background:#e11d48}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tabs .bt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.tabs .bt.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0}
-.p{display:none}.p.on{display:block}
-.it{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-.it input,.it textarea{margin-top:6px}
-.ro{display:flex;gap:6px;margin-top:8px}
-.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
-.ph .pi{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph b{position:absolute;top:6px;right:6px;background:#e11d48;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
-.msgc small{color:var(--mut)}
-.msgc p{white-space:pre-wrap;margin:8px 0}
-#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:#fff;padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
-#lg{max-width:380px;margin:12vh auto 0}
-.lgp{width:88px;height:88px;border:1px solid var(--line);border-radius:50%;object-fit:contain;background:#fff;display:block;margin-top:8px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+h1,h2,h3,.brand,.btn,.stat b,.eb{font-family:"Poppins","Plus Jakarta Sans",system-ui,sans-serif}
+.ar{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ar button{background:none;border:0;color:#e11d48;cursor:pointer;font:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(0,40,46,.55);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}
+.lg{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--c2);display:grid;place-items:center;font-size:12px;font-weight:900;overflow:hidden;flex:none}
+.lg img{width:100%;height:100%;object-fit:contain}
+.links{display:flex;gap:22px}
+.links a{color:#e6ffff;text-decoration:none;font-size:14px;font-weight:600;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+#bg{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+@media(max-width:820px){#bg{display:block}.links{display:none;position:absolute;top:62px;left:0;right:0;background:rgba(0,40,46,.96);flex-direction:column;padding:14px 20px;gap:12px}.links.on{display:flex}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:150px 0 90px;background:linear-gradient(135deg,#003f47,#00757f 55%,#0b9a9a)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:fl 12s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#1fe0d0;top:-80px;right:-60px}
+.b2{width:300px;height:300px;background:#f77f9e;bottom:-90px;left:-40px;animation-delay:-5s;opacity:.35}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.15)}}
+.hero .w{position:relative;text-align:center}
+.hlogo{width:116px;height:116px;margin:0 auto 20px;border-radius:50%;background:#fff;color:var(--c2);display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 0 0 8px rgba(255,255,255,.2),0 20px 40px rgba(0,0,0,.3);overflow:hidden}
+.hlogo img{width:100%;height:100%;object-fit:contain}
+.hero h1{margin:0;font-size:clamp(34px,7vw,64px);line-height:1.1;letter-spacing:-1px}
+.hero p{max-width:620px;margin:14px auto 28px;font-size:18px;opacity:.92}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.bw{background:#fff;color:var(--c2)}.bg2{background:var(--glass);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:50px}
+.stat{background:var(--glass);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:30px}.stat span{font-size:13px;opacity:.85}
+/* sections */
+section{padding:80px 0 0}
+.eb{color:var(--c1);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{margin:4px 0 28px;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.misi{list-style:none;padding:0;margin:0;counter-reset:m}
+.misi li{counter-increment:m;display:flex;gap:12px;margin-bottom:12px}
+.misi li:before{content:counter(m);flex:none;width:28px;height:28px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+/* org */
+.org{display:flex;flex-direction:column;align-items:center;gap:18px}
+.r{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.n{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 22px;text-align:center;min-width:180px;box-shadow:var(--sh);position:relative}
+.n:before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:2px dashed var(--line)}
+.org .r:first-child .n:before{display:none}
+.av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:grid;place-items:center;font-weight:800}
+.n small{display:block;color:var(--mut)}
+/* timeline */
+.tl{border-left:3px solid var(--c1);margin-left:10px;padding-left:26px}
+.ti{position:relative;margin-bottom:22px}
+.ti:before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c1)}
+.tag{display:inline-block;background:var(--c1);color:#fff;font-size:12px;font-weight:700;padding:2px 12px;border-radius:99px}
+/* gallery */
+.gal{columns:3 220px;column-gap:14px}
+.gi{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative;box-shadow:var(--sh)}
+.gi img{width:100%;display:block;transition:transform .4s}.gi:hover img{transform:scale(1.06)}
+.ph{display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;min-height:160px;cursor:default}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:700;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:90;padding:20px}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:12px}
+/* instagram */
+.ig{position:relative;overflow:hidden;border-radius:30px;color:#fff;padding:44px 30px;background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4 80%,#405de6);box-shadow:0 20px 50px rgba(225,48,108,.3);display:grid;gap:24px;grid-template-columns:1.2fr 1fr;align-items:center}
+@media(max-width:760px){.ig{grid-template-columns:1fr;text-align:center}}
+.ig h2{color:#fff;margin:0 0 8px}
+.ig .h{font-size:22px;font-weight:800}
+.ig .btn{background:#fff;color:#c13584;margin-top:10px}
+.mock{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:24px;padding:18px;max-width:300px;margin:auto;width:100%}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:14px;text-align:left}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mg i{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.3);background-size:cover;background-position:center}
+/* form */
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c1)}
+.sub{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.note{font-size:13px;color:var(--mut)}
+footer{margin-top:90px;background:#00353b;color:#cfeeee;text-align:center;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit;text-decoration:underline}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.in{opacity:1;transform:none}
+/* settings */
+#st{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;align-items:center;justify-content:center;padding:16px}
+#st.on{display:flex}
+.pn{background:var(--card);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:24px;padding:26px}
+.pn h3{margin:0 0 4px}
+.pn .f{margin-top:14px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.th{position:relative;width:64px;height:64px;border-radius:10px;background:#ccc center/cover}
+.th b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#e11d48;color:#fff;font-size:12px;display:grid;place-items:center;cursor:pointer}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.row .btn{padding:11px 20px}
+.gr{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
 <body>
-<div id="lg" class="w"><div class="card">
-<h1 style="margin-top:0">Masuk Admin</h1>
-<form id="lf"><label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
-<p><button class="bt" type="submit">Masuk</button></p></form>
-</div></div>
+<nav><div class="w">
+<a class="brand" href="#top"><span class="lg" data-logo>OSIS</span><span data-t="title">OSIS</span></a>
+<button id="bg" aria-label="Menu">☰</button>
+<div class="links" id="lk"><a href="#visi">Visi &amp; Misi</a><a href="#struktur">Struktur</a><a href="#kegiatan">Kegiatan</a><a href="#dokumentasi">Dokumentasi</a><a href="#instagram">Instagram</a><a href="#aduan">Aduan</a></div>
+</div></nav>
 
-<div id="app" style="display:none">
-<header><h1>Panel Admin OSIS</h1><div><a class="bt g" href="/" target="_blank">Lihat Situs</a> <button class="bt g" id="out">Keluar</button></div></header>
+<header class="hero" id="top">
+<div class="blob b1"></div><div class="blob b2"></div>
 <div class="w">
-<div class="tabs"><button class="bt on" data-p="p1">Umum</button><button class="bt" data-p="p2">Agenda &amp; Kegiatan</button><button class="bt" data-p="p5">Anggota</button><button class="bt" data-p="p3">Dokumentasi</button><button class="bt" data-p="p4">Aduan</button></div>
+<div class="hlogo" data-logo>OSIS</div>
+<h1 data-t="title">OSIS SKB 11 Manggarai</h1>
+<p data-t="tagline"></p>
+<div class="btns"><a class="btn bw" href="#aduan">Sampaikan Aduan</a><a class="btn bg2" href="#instagram">Ikuti Instagram</a></div>
+<div class="stats"><div class="stat"><b>6</b><span>Seksi Kegiatan</span></div><div class="stat"><b>20+</b><span>Program Kerja</span></div><div class="stat"><b>100%</b><span>Aspirasi Didengar</span></div></div>
+</div>
+</header>
 
-<div class="p on" id="p1"><div class="card">
-<label>Nama OSIS<input id="g_t"></label>
-<label>Tagline<input id="g_g"></label>
-<label>Username Instagram (tanpa @)<input id="g_i"></label>
-<label>Logo OSIS<input id="g_l" type="file" accept="image/*"></label>
-<img id="g_p" class="lgp" alt="" style="display:none">
-<p><button class="bt g" id="g_d">Hapus logo</button></p>
-<button class="bt sv">Simpan</button>
-</div></div>
+<main class="w">
+<section id="visi" class="rv"><div class="eb">Tentang Kami</div><h2>Visi &amp; Misi</h2>
+<div class="g">
+<div class="card"><div class="ico">🎯</div><h3>Visi</h3><p>Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.</p></div>
+<div class="card" style="grid-column:span 2;min-width:min(100%,300px)"><div class="ico">🚀</div><h3>Misi</h3>
+<ul class="misi"><li>Menumbuhkan semangat kebersamaan dan disiplin siswa.</li><li>Menyelenggarakan kegiatan yang positif dan bermanfaat.</li><li>Menampung dan menindaklanjuti aspirasi siswa.</li><li>Menjalin kerja sama dengan guru dan pihak sekolah.</li><li>Mengembangkan bakat dan minat siswa.</li></ul></div>
+</div></section>
 
-<div class="p" id="p2"><div class="card"><div id="al"></div>
-<button class="bt g" id="aa">+ Tambah kegiatan</button> <button class="bt sv">Simpan</button></div></div>
+<section id="struktur" class="rv"><div class="eb">Pengurus</div><h2>Struktur Organisasi</h2>
+<div class="org" id="org"></div></section>
 
-<div class="p" id="p5"><div class="card"><div id="ml"></div>
-<button class="bt g" id="ma">+ Tambah anggota</button> <button class="bt sv">Simpan</button></div></div>
+<section id="kegiatan" class="rv"><div class="eb">Program Kerja</div><h2>Kegiatan</h2>
+<div class="tl" id="tl"></div></section>
 
-<div class="p" id="p3"><div class="card">
-<label>Unggah foto (boleh banyak sekaligus)<input id="ph_f" type="file" accept="image/*" multiple></label>
-<div class="ph" id="ph"></div>
-<button class="bt sv" style="margin-top:14px">Simpan keterangan</button></div>
-<div class="card"><h3 style="margin-top:0">Kartu bawaan galeri</h3><p style="color:var(--mut);font-size:14px">Kartu berwarna ini tampil di galeri selama belum ada foto yang diunggah.</p><div id="tl"></div><button class="bt g" id="ta">+ Tambah kartu</button> <button class="bt sv">Simpan</button></div></div>
+<section id="dokumentasi" class="rv"><div class="eb">Galeri</div><h2>Dokumentasi</h2><div class="gal" id="gal"></div></section>
 
-<div class="p" id="p4"><div id="inbox"></div><button class="bt g" id="ar">Muat ulang</button></div>
-</div></div>
-<div id="msg"></div>
+<section id="instagram" class="rv"><div class="ig">
+<div><div class="eb" style="color:#fff;opacity:.9">Media Sosial</div><h2>Ikuti kami di Instagram</h2>
+<div class="h" id="igh">@osis</div><p>Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.</p>
+<a class="btn" id="igl" target="_blank" rel="noopener" href="#">Kunjungi Instagram →</a></div>
+<div class="mock"><div class="mh"><span class="lg" data-logo>OSIS</span><span id="igh2">@osis</span></div><div class="mg" id="mg"></div></div>
+</div></section>
+
+<section id="aduan" class="rv"><div class="eb">Suara Siswa</div><h2>Halaman Aduan</h2>
+<div class="card"><form id="f">
+<div><label>Nama (boleh dikosongkan)<input id="an" placeholder="Anonim"></label></div>
+<div><label>Kategori<select id="ak"><option>Saran</option><option>Fasilitas Sekolah</option><option>Kegiatan OSIS</option><option>Perundungan / Masalah Pribadi</option><option>Lainnya</option></select></label></div>
+<div><label>Isi aduan<textarea id="am" rows="5" required placeholder="Tulis aduan atau aspirasimu di sini..."></textarea></label></div>
+<button class="btn sub" type="submit">Kirim Aduan</button>
+<p class="note" id="as">Aduan hanya dapat dibaca oleh admin OSIS.</p>
+</form></div>
+<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cek Balasan Aduan</h3>
+<form id="cf"><label>Kode aduan<input id="ck" placeholder="Contoh: AB12CD" maxlength="12"></label><button class="btn sub" type="submit">Cek Balasan</button></form>
+<div id="cr" style="margin-top:12px"></div></div></section>
+</main>
+
+<footer>© 2026 <span data-t="title"></span>. <a href="/admin.html" style="color:#7fe0e0">Admin</a></footer>
+
+<div id="lb"><img alt=""></div>
 
 <script>
-var $=function(i){return document.getElementById(i)},PW="",photos=[],
-site={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
-var DEFM=[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}];site.members=DEFM.slice();var DEFT=["Pelantikan","Bakti Sosial","Lomba","Pentas Seni","Rapat Kerja","Class Meeting"];site.tiles=DEFT.slice();site.captions={};
-function api(b){return fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json","x-admin":PW},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal");return j})})}
-function msg(t,bad){var m=$("msg");m.textContent=t;m.style.background=bad?"#e11d48":"#0b8a5a";m.style.opacity=1;clearTimeout(msg.t);msg.t=setTimeout(function(){m.style.opacity=0},3200)}
-function el(t,p,k){var e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(function(c){e.append(c)});return e}
-function inp(ph,v,fn,tag){var e=el(tag||"input",{placeholder:ph,value:v||""});if(tag)e.rows=2;e.oninput=function(){fn(e.value)};return e}
-function shrink(f,max,png){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.72))};im.src=r.result};r.readAsDataURL(f)})}
-
-$("lf").onsubmit=function(e){e.preventDefault();PW=$("pw").value;api({a:"login"}).then(function(){try{sessionStorage.setItem("pw",PW)}catch(x){}start()}).catch(function(x){msg(x.message,1)})};
-$("out").onclick=function(){try{sessionStorage.removeItem("pw")}catch(x){}location.reload()};
-try{var sp=sessionStorage.getItem("pw");if(sp){PW=sp;api({a:"login"}).then(start).catch(function(){})}}catch(x){}
-
-function start(){$("lg").style.display="none";$("app").style.display="block";
-fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();if(!Array.isArray(site.acts))site.acts=[];if(!site.tiles)site.tiles=DEFT.slice();if(!site.captions)site.captions={};photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(function(){var f=document.activeElement;if(f&&$("inbox").contains(f))return;loadAd()},30000)})}
-function draw(){$("g_t").value=site.title;$("g_g").value=site.tagline;$("g_i").value=site.ig;logo();acts();members();tiles();drawPh()}
-function logo(){var p=$("g_p");p.style.display=site.logo?"block":"none";p.src=site.logo||""}
-$("g_t").oninput=function(){site.title=this.value};$("g_g").oninput=function(){site.tagline=this.value};$("g_i").oninput=function(){site.ig=this.value};
-$("g_l").onchange=function(e){var f=e.target.files[0];if(f)shrink(f,300,true).then(function(d){site.logo=d;logo();msg("Logo dipilih. Klik Simpan.")})};
-$("g_d").onclick=function(){site.logo="";logo()};
-function acts(){var l=$("al");l.innerHTML="";site.acts.forEach(function(a,i){
-var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.acts.length)return;var t=site.acts[i];site.acts[i]=site.acts[j];site.acts[j]=t;acts()}};
-l.appendChild(el("div",{className:"it"},[inp("Waktu (mis. Maret 2026)",a.tgl,function(v){a.tgl=v}),inp("Judul kegiatan",a.judul,function(v){a.judul=v}),inp("Deskripsi",a.isi,function(v){a.isi=v},"textarea"),
-el("div",{className:"ro"},[el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.acts.splice(i,1);acts()}})])]))})}
-$("aa").onclick=function(){site.acts.push({tgl:"",judul:"",isi:""});acts()};
-document.querySelectorAll(".sv").forEach(function(b){b.onclick=function(){api({a:"save",site:site}).then(function(){msg("Tersimpan ✓")}).catch(function(x){msg(x.message,1)})}});
-var BR=[[1,"Pembina"],[2,"Pimpinan (Ketua & Wakil)"],[3,"Sekretariat"],[4,"Seksi"],[5,"Anggota lain"]];
-function members(){var l=$("ml");l.innerHTML="";site.members.forEach(function(m,i){
-var sel=el("select",{});BR.forEach(function(b){sel.appendChild(el("option",{value:b[0],textContent:b[1],selected:b[0]==m.baris}))});sel.onchange=function(){m.baris=+sel.value};
-var im=el("img",{className:"lgp",alt:""});if(m.foto)im.src=m.foto;else im.style.display="none";
-var fi=el("input",{type:"file",accept:"image/*"});fi.onchange=function(){var f=fi.files[0];if(f)shrink(f,200,false).then(function(d){m.foto=d;members()})};
-var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.members.length)return;var t=site.members[i];site.members[i]=site.members[j];site.members[j]=t;members()}};
-l.appendChild(el("div",{className:"it"},[inp("Nama",m.nama,function(v){m.nama=v}),inp("Jabatan (mis. Sekretaris)",m.jabatan,function(v){m.jabatan=v}),
-el("label",{textContent:"Kelompok baris di struktur"},[sel]),el("label",{textContent:"Foto (opsional)"},[fi]),im,
-el("div",{className:"ro"},[el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.members.splice(i,1);members()}})])]))})}
-$("ma").onclick=function(){site.members.push({nama:"",jabatan:"",baris:4,foto:""});members()};
-function drawPh(){var g=$("ph");g.innerHTML="";photos.forEach(function(id){var ci=inp("Keterangan foto",site.captions[id],function(v){site.captions[id]=v});ci.style.marginTop="6px";
-g.appendChild(el("div",{},[el("div",{className:"pi"},[el("img",{src:"/api/app?a=photo&id="+id,alt:""}),el("b",{textContent:"×",onclick:function(){if(!confirm("Hapus foto ini?"))return;api({a:"delphoto",id:id}).then(function(){photos=photos.filter(function(x){return x!==id});delete site.captions[id];drawPh()}).catch(function(x){msg(x.message,1)})}})]),ci]))})}
-function tiles(){var l=$("tl");l.innerHTML="";site.tiles.forEach(function(t,i){
-var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.tiles.length)return;var x=site.tiles[i];site.tiles[i]=site.tiles[j];site.tiles[j]=x;tiles()}};
-var f=inp("Judul kartu",t,function(v){site.tiles[i]=v});f.style.flex="1";f.style.marginTop="0";
-l.appendChild(el("div",{className:"ro",style:"margin-bottom:8px"},[f,el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.tiles.splice(i,1);tiles()}})]))})}
-$("ta").onclick=function(){site.tiles.push("");tiles()};
-$("ph_f").onchange=function(e){var fs=Array.prototype.slice.call(e.target.files);e.target.value="";
-fs.reduce(function(p,f){return p.then(function(){return shrink(f,900,false)}).then(function(d){return api({a:"addphoto",img:d})}).then(function(r){photos.unshift(r.id);drawPh();msg("Foto terunggah ✓")}).catch(function(x){msg(x.message,1)})},Promise.resolve())};
-function loadAd(){var b=$("inbox");api({a:"aduanlist"}).then(function(r){var L=Array.isArray(r.list)?r.list:[];document.querySelector("[data-p=p4]").textContent="Aduan ("+L.length+")";b.innerHTML="";
-if(!L.length){b.appendChild(el("p",{className:"card",textContent:"Belum ada aduan."}));return}
-L.forEach(function(x,i){try{x=x||{};var d=new Date(x.t);var ta=el("textarea",{rows:2,placeholder:"Tulis balasan untuk aduan ini...",value:x.balasan||""});ta.style.marginTop="6px";
-var sb=el("button",{className:"bt",textContent:x.balasan?"Perbarui balasan":"Kirim balasan",onclick:function(){api({a:"reply",id:x.id,balasan:ta.value}).then(function(){msg("Balasan tersimpan ✓");loadAd()}).catch(function(e){msg(e.message,1)})}});b.appendChild(el("div",{className:"card msgc"},[el("b",{textContent:String(x.nama||"Anonim")+" · "+String(x.kat||"-")+(x.balasan?" · ✓ Dibalas":"")}),el("br"),el("small",{textContent:isNaN(d)?"":d.toLocaleString("id-ID")+" · Kode: "+String(x.kode||"-")}),el("p",{textContent:String(x.isi||"")}),ta,el("div",{className:"ro"},[sb,el("button",{className:"bt r",textContent:"Hapus",onclick:function(){if(confirm("Hapus aduan ini?"))api({a:"deladuan",id:x.id}).then(loadAd)}})])]))}catch(e){b.appendChild(el("p",{className:"card",textContent:"Aduan nomor "+(i+1)+" gagal ditampilkan: "+e.message}))}})
-}).catch(function(x){b.innerHTML="";b.appendChild(el("p",{className:"card",textContent:"Gagal memuat aduan: "+x.message}));msg(x.message,1)})}
-$("ar").onclick=loadAd;
-document.querySelectorAll(".tabs .bt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs .bt").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".p").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.p).classList.add("on");if(b.dataset.p==="p4")loadAd()}});
+var CONFIG={title:"OSIS SKB 11 Manggarai",tagline:"Bersatu, berkarya, dan berprestasi untuk sekolah kita.",ig:"osis.skb11manggarai",logo:"",photos:[],tiles:["Pelantikan","Bakti Sosial","Lomba","Pentas Seni","Rapat Kerja","Class Meeting"],captions:{},members:[{nama:"Nama Pembina",jabatan:"Pembina OSIS",baris:1,foto:""},{nama:"Nama Ketua",jabatan:"Ketua OSIS",baris:2,foto:""},{nama:"Nama Wakil 1",jabatan:"Wakil Ketua 1",baris:2,foto:""},{nama:"Nama Wakil 2",jabatan:"Wakil Ketua 2",baris:2,foto:""},{nama:"Nama",jabatan:"Sekretaris",baris:3,foto:""},{nama:"Nama",jabatan:"Bendahara",baris:3,foto:""},{nama:"Nama",jabatan:"Sie Keagamaan",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Olahraga",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Sastra",baris:4,foto:""},{nama:"Nama",jabatan:"Sie Humas",baris:4,foto:""}],
+acts:[{tgl:"Januari",judul:"Pelantikan Pengurus",isi:"Pelantikan dan serah terima jabatan pengurus OSIS."},{tgl:"Maret",judul:"Bakti Sosial",isi:"Kegiatan peduli lingkungan dan masyarakat sekitar."},{tgl:"Agustus",judul:"Lomba 17 Agustus",isi:"Rangkaian perlombaan memeriahkan HUT Kemerdekaan."},{tgl:"Desember",judul:"Pentas Seni",isi:"Panggung kreativitas siswa di akhir tahun."}]};
+var C=JSON.parse(JSON.stringify(CONFIG));
+var $=function(i){return document.getElementById(i)};
+function drawActs(){var t=$("tl");t.innerHTML="";C.acts.forEach(function(a){var d=document.createElement("div");d.className="ti";var g=document.createElement("span");g.className="tag";g.textContent=a.tgl;var h=document.createElement("h3");h.textContent=a.judul;var p=document.createElement("p");p.textContent=a.isi;d.append(g,h,p);t.appendChild(d)})}
+function drawOrg(){var o=$("org");o.innerHTML="";[1,2,3,4,5].forEach(function(b){var m=C.members.filter(function(x){return x.baris==b});if(!m.length)return;var r=document.createElement("div");r.className="r";m.forEach(function(x){var n=document.createElement("div");n.className="n";var a=document.createElement("div");a.className="av";if(x.foto){var im=document.createElement("img");im.src=x.foto;im.alt="";im.style.cssText="width:100%;height:100%;object-fit:cover";a.appendChild(im);a.style.overflow="hidden"}else a.textContent=(x.nama||"?").trim().charAt(0).toUpperCase();var bb=document.createElement("b");bb.textContent=x.nama;var sm=document.createElement("small");sm.textContent=x.jabatan;n.append(a,bb,sm);r.appendChild(n)});o.appendChild(r)})}
+function render(){
+document.title=C.title;drawActs();drawOrg();
+document.querySelectorAll("[data-t=title]").forEach(function(e){e.textContent=C.title});
+document.querySelectorAll("[data-t=tagline]").forEach(function(e){e.textContent=C.tagline});
+document.querySelectorAll("[data-logo]").forEach(function(e){e.innerHTML=C.logo?'<img alt="Logo OSIS" src="'+C.logo+'">':"OSIS"});
+if(C.logo)$("fav").href=C.logo;
+$("igh").textContent="@"+C.ig;$("igh2").textContent="@"+C.ig;$("igl").href="https://instagram.com/"+C.ig;
+var g=$("gal");g.innerHTML="";
+if(C.photos.length){C.photos.forEach(function(p,i){var d=document.createElement("div");d.className="gi";d.innerHTML='<img loading="lazy" alt="Dokumentasi OSIS" src="'+p+'">';var cp=(C.captions||{})[(C.photoIds||[])[i]];if(cp){var sp=document.createElement("span");sp.className="cap";sp.textContent=cp;d.appendChild(sp)}d.onclick=function(){$("lb").firstChild.src=p;$("lb").classList.add("on")};g.appendChild(d)})}
+else{var PAL=[["#0b6e6e,#2aa6a6",190],["#1b2a7a,#3b5fc4",240],["#7a4b1b,#d08a3b",160],["#8a1b5a,#e1306c",220],["#0b6e6e,#1fe0d0",180],["#3a1b7a,#833ab4",200]];C.tiles.map(function(t,i){return [t].concat(PAL[i%6])}).forEach(function(x){var d=document.createElement("div");d.className="gi ph";d.style.cssText="background:linear-gradient(135deg,"+x[1]+");min-height:"+x[2]+"px";d.textContent=x[0];g.appendChild(d)})}
+var m=$("mg");m.innerHTML="";for(var i=0;i<6;i++){var e=document.createElement("i");if(C.photos[i])e.style.backgroundImage="url("+C.photos[i]+")";m.appendChild(e)}
+}
+fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){
+if(d.site){Object.assign(C,d.site)}
+C.photoIds=d.photos||[];C.photos=(d.photos||[]).map(function(id){return "/api/app?a=photo&id="+id});render()}).catch(function(){});
+$("lb").onclick=function(){this.classList.remove("on")};
+$("bg").onclick=function(){$("lk").classList.toggle("on")};
+$("lk").onclick=function(){this.classList.remove("on")};
+$("f").onsubmit=function(e){e.preventDefault();var b=e.target.querySelector("button"),s=$("as");b.disabled=true;s.textContent="Mengirim...";
+fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"aduan",nama:$("an").value,kat:$("ak").value,isi:$("am").value})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal mengirim");return j})})
+.then(function(j){s.textContent="Aduan terkirim. Kode aduanmu: "+j.kode+" (simpan kode ini untuk cek balasan).";$("f").reset();$("ck").value=j.kode})
+.catch(function(x){s.textContent="Gagal: "+x.message}).then(function(){b.disabled=false})};
+$("cf").onsubmit=function(e){e.preventDefault();var r=$("cr");r.textContent="Memeriksa...";
+fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"cek",kode:$("ck").value})}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j.error||"Gagal");return j})}).then(function(j){r.innerHTML="";
+var l=function(t,c){var p=document.createElement("p");p.style.margin="6px 0";var b=document.createElement("b");b.textContent=t;p.appendChild(b);p.append(" "+c);r.appendChild(p)};
+l("Kategori:",j.kat||"-");l("Aduanmu:",j.isi);l("Status:",j.balasan?"Sudah dibalas":"Belum dibalas");if(j.balasan)l("Balasan admin:",j.balasan)}).catch(function(x){r.textContent=x.message})};
+var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting)x.target.classList.add("in")})},{threshold:.1});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+render();
 </script>
+
 </body>
 </html>
