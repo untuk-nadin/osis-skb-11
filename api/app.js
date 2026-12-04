@@ -12,6 +12,13 @@ const get = async (k, d) => { const v = await R("GET", k); return v ? JSON.parse
 const set = (k, v) => R("SET", k, JSON.stringify(v));
 const S = (v, n) => String(v || "").slice(0, n);
 const mOf = x => Array.isArray(x.msgs) ? x.msgs : [{ f: "c", x: x.isi || "", t: x.t }].concat(x.balasan ? [{ f: "a", x: x.balasan, t: x.tb || x.t }] : []);
+async function vapid() {
+  const webpush = require("web-push");
+  let k = await get("osis:vapid", null);
+  if (!k) { k = webpush.generateVAPIDKeys(); await set("osis:vapid", k); }
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://osis-skb-11.vercel.app", k.publicKey, k.privateKey);
+  return { webpush, key: k.publicKey };
+}
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 module.exports = async (req, res) => {
@@ -25,6 +32,7 @@ module.exports = async (req, res) => {
 
     if (req.method === "GET") {
       if (a === "site") return res.json({ site: await get("osis:site", null), photos: await get("osis:photos", []) });
+      if (a === "vapid") { try { return res.json({ key: (await vapid()).key }); } catch (e) { return res.status(500).json({ error: "Push belum aktif: " + e.message }); } }
       if (a === "photo") {
         const d = await R("GET", "osis:ph:" + S(q.id, 40));
         const m = d && /^data:(image\/[\w+.-]+);base64,(.+)$/.exec(d);
@@ -56,6 +64,20 @@ module.exports = async (req, res) => {
       if (!x) return res.status(404).json({ error: "Kode aduan tidak ditemukan" });
       if (x.done) return res.json({ done: 1, kat: x.kat });
       return res.json({ kat: x.kat, msgs: mOf(x) });
+    }
+
+    // Public: simpan langganan notifikasi push untuk satu aduan
+    if (a === "sub") {
+      const k = S(b.kode, 12).trim().toUpperCase();
+      const sb = b.sub || {};
+      const ep = S(sb.endpoint, 600);
+      if (!/^https:\/\//.test(ep) || !sb.keys || typeof sb.keys.p256dh !== "string" || typeof sb.keys.auth !== "string") return res.status(400).json({ error: "Langganan tidak valid" });
+      const l = await get("osis:aduan", []);
+      const x = k && l.find(y => y.kode === k);
+      if (!x || x.done) return res.status(404).json({ error: "Kode aduan tidak ditemukan" });
+      x.subs = (x.subs || []).filter(z => z.endpoint !== ep).concat([{ endpoint: ep, keys: { p256dh: S(sb.keys.p256dh, 200), auth: S(sb.keys.auth, 100) } }]).slice(-3);
+      await set("osis:aduan", l);
+      return res.json({ ok: 1 });
     }
 
     // Public: kirim pesan lanjutan di chat aduan
@@ -137,13 +159,25 @@ module.exports = async (req, res) => {
       ms.push({ f: "a", x: v, t: Date.now() });
       x.msgs = ms; x.balasan = v; x.tb = Date.now();
       await set("osis:aduan", l);
-      return res.json({ ok: 1 });
+      let pushed = 0;
+      if (x.subs && x.subs.length) {
+        try {
+          const { webpush } = await vapid();
+          const site = (await get("osis:site", null)) || {};
+          const tx = site.tx || {};
+          const payload = JSON.stringify({ title: tx.notif_t || "Ada balasan dari admin OSIS", body: tx.notif_b || "Buka halaman Aduan untuk membaca balasanmu.", url: "/#aduan", tag: "osis-" + x.kode });
+          const dead = [];
+          await Promise.all(x.subs.map(sub => webpush.sendNotification(sub, payload, { TTL: 86400 }).then(() => { pushed++; }).catch(e => { if (e && (e.statusCode === 404 || e.statusCode === 410)) dead.push(sub.endpoint); })));
+          if (dead.length) { x.subs = x.subs.filter(z => !dead.includes(z.endpoint)); await set("osis:aduan", l); }
+        } catch (e) { /* push gagal tidak membatalkan balasan */ }
+      }
+      return res.json({ ok: 1, pushed });
     }
     if (a === "done") {
       const l = await get("osis:aduan", []);
       const x = l.find(y => y.id === S(b.id, 40));
       if (!x) return res.status(404).json({ error: "Aduan tidak ditemukan" });
-      x.done = !!b.done; x.td = Date.now();
+      x.done = !!b.done; x.td = Date.now(); if (x.done) delete x.subs;
       await set("osis:aduan", l);
       return res.json({ ok: 1 });
     }
