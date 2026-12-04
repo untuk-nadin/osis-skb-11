@@ -118,7 +118,7 @@ footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit
 <nav><div class="w">
 <a class="brand" href="#top"><span class="lg" data-logo>OSIS</span><span data-t="title">OSIS</span></a>
 <button id="bg" aria-label="Menu">☰</button>
-<div class="links" id="lk"><a href="#visi">Visi &amp; Misi</a><a href="#struktur">Struktur</a><a href="#kegiatan">Kegiatan</a><a href="#dokumentasi">Dokumentasi</a><a href="#instagram">Instagram</a><a href="#aduan">Aduan</a></div>
+<div class="links" id="lk"><a href="#visi" data-k="nav_visi">Visi &amp; Misi</a><a href="#struktur" data-k="nav_struktur">Struktur</a><a href="#kegiatan" data-k="nav_kegiatan">Kegiatan</a><a href="#dokumentasi" data-k="nav_dok">Dokumentasi</a><a href="#instagram" data-k="nav_ig">Instagram</a><a href="#aduan" data-k="nav_aduan">Aduan</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -127,43 +127,43 @@ footer button{background:none;border:0;color:#7fe0e0;cursor:pointer;font:inherit
 <div class="hlogo" data-logo>OSIS</div>
 <h1 data-t="title">OSIS SKB 11 Manggarai</h1>
 <p data-t="tagline"></p>
-<div class="btns"><a class="btn bw" href="#aduan">Sampaikan Aduan</a><a class="btn bg2" href="#instagram">Ikuti Instagram</a></div>
-<div class="stats"><div class="stat"><b>6</b><span>Seksi Kegiatan</span></div><div class="stat"><b>20+</b><span>Program Kerja</span></div><div class="stat"><b>100%</b><span>Aspirasi Didengar</span></div></div>
+<div class="btns"><a class="btn bw" href="#aduan" data-k="btn_aduan">Sampaikan Aduan</a><a class="btn bg2" href="#instagram" data-k="btn_ig">Ikuti Instagram</a></div>
+<div class="stats" id="stats"><div class="stat"><b>6</b><span>Seksi Kegiatan</span></div><div class="stat"><b>20+</b><span>Program Kerja</span></div><div class="stat"><b>100%</b><span>Aspirasi Didengar</span></div></div>
 </div>
 </header>
 
 <main class="w">
-<section id="visi" class="rv"><div class="eb">Tentang Kami</div><h2>Visi &amp; Misi</h2>
+<section id="visi" class="rv"><div class="eb" data-k="eb_visi">Tentang Kami</div><h2 data-k="h_visi">Visi &amp; Misi</h2>
 <div class="g">
-<div class="card"><div class="ico">🎯</div><h3>Visi</h3><p>Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.</p></div>
-<div class="card" style="grid-column:span 2;min-width:min(100%,300px)"><div class="ico">🚀</div><h3>Misi</h3>
-<ul class="misi"><li>Menumbuhkan semangat kebersamaan dan disiplin siswa.</li><li>Menyelenggarakan kegiatan yang positif dan bermanfaat.</li><li>Menampung dan menindaklanjuti aspirasi siswa.</li><li>Menjalin kerja sama dengan guru dan pihak sekolah.</li><li>Mengembangkan bakat dan minat siswa.</li></ul></div>
+<div class="card"><div class="ico">🎯</div><h3 data-k="visi_h">Visi</h3><p id="visi_t">Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.</p></div>
+<div class="card" style="grid-column:span 2;min-width:min(100%,300px)"><div class="ico">🚀</div><h3 data-k="misi_h">Misi</h3>
+<ul class="misi" id="misi_l"><li>Menumbuhkan semangat kebersamaan dan disiplin siswa.</li><li>Menyelenggarakan kegiatan yang positif dan bermanfaat.</li><li>Menampung dan menindaklanjuti aspirasi siswa.</li><li>Menjalin kerja sama dengan guru dan pihak sekolah.</li><li>Mengembangkan bakat dan minat siswa.</li></ul></div>
 </div></section>
 
-<section id="struktur" class="rv"><div class="eb">Pengurus</div><h2>Struktur Organisasi</h2>
+<section id="struktur" class="rv"><div class="eb" data-k="eb_struktur">Pengurus</div><h2 data-k="h_struktur">Struktur Organisasi</h2>
 <div class="org" id="org"></div></section>
 
-<section id="kegiatan" class="rv"><div class="eb">Program Kerja</div><h2>Kegiatan</h2>
+<section id="kegiatan" class="rv"><div class="eb" data-k="eb_kegiatan">Program Kerja</div><h2 data-k="h_kegiatan">Kegiatan</h2>
 <div class="tl" id="tl"></div></section>
 
-<section id="dokumentasi" class="rv"><div class="eb">Galeri</div><h2>Dokumentasi</h2><div class="gal" id="gal"></div></section>
+<section id="dokumentasi" class="rv"><div class="eb" data-k="eb_dok">Galeri</div><h2 data-k="h_dok">Dokumentasi</h2><div class="gal" id="gal"></div></section>
 
 <section id="instagram" class="rv"><div class="ig">
-<div><div class="eb" style="color:#fff;opacity:.9">Media Sosial</div><h2>Ikuti kami di Instagram</h2>
-<div class="h" id="igh">@osis</div><p>Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.</p>
-<a class="btn" id="igl" target="_blank" rel="noopener" href="#">Kunjungi Instagram →</a></div>
+<div><div class="eb" style="color:#fff;opacity:.9" data-k="ig_eb">Media Sosial</div><h2 data-k="ig_h">Ikuti kami di Instagram</h2>
+<div class="h" id="igh">@osis</div><p data-k="ig_p">Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.</p>
+<a class="btn" data-k="ig_btn" id="igl" target="_blank" rel="noopener" href="#">Kunjungi Instagram →</a></div>
 <div class="mock"><div class="mh"><span class="lg" data-logo>OSIS</span><span id="igh2">@osis</span></div><div class="mg" id="mg"></div></div>
 </div></section>
 
-<section id="aduan" class="rv"><div class="eb">Suara Siswa</div><h2>Halaman Aduan</h2>
+<section id="aduan" class="rv"><div class="eb" data-k="ad_eb">Suara Siswa</div><h2 data-k="ad_h">Halaman Aduan</h2>
 <div class="card"><form id="f">
 <div><label>Nama (boleh dikosongkan)<input id="an" placeholder="Anonim"></label></div>
 <div><label>Kategori<select id="ak"><option>Saran</option><option>Fasilitas Sekolah</option><option>Kegiatan OSIS</option><option>Perundungan / Masalah Pribadi</option><option>Lainnya</option></select></label></div>
 <div><label>Isi aduan<textarea id="am" rows="5" required placeholder="Tulis aduan atau aspirasimu di sini..."></textarea></label></div>
 <button class="btn sub" type="submit">Kirim Aduan</button>
-<p class="note" id="as">Aduan hanya dapat dibaca oleh admin OSIS.</p>
+<p class="note" id="as" data-k="ad_note">Aduan hanya dapat dibaca oleh admin OSIS.</p>
 </form></div>
-<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Cek Balasan Aduan</h3>
+<div class="card" style="margin-top:16px"><h3 style="margin-top:0" data-k="ad_cek">Cek Balasan Aduan</h3>
 <form id="cf"><label>Kode aduan<input id="ck" placeholder="Contoh: AB12CD" maxlength="12"></label><button class="btn sub" type="submit">Cek Balasan</button></form>
 <div id="cr" style="margin-top:12px"></div></div></section>
 </main>
@@ -179,8 +179,13 @@ var C=JSON.parse(JSON.stringify(CONFIG));
 var $=function(i){return document.getElementById(i)};
 function drawActs(){var t=$("tl");t.innerHTML="";C.acts.forEach(function(a){var d=document.createElement("div");d.className="ti";var g=document.createElement("span");g.className="tag";g.textContent=a.tgl;var h=document.createElement("h3");h.textContent=a.judul;var p=document.createElement("p");p.textContent=a.isi;d.append(g,h,p);t.appendChild(d)})}
 function drawOrg(){var o=$("org");o.innerHTML="";[1,2,3,4,5].forEach(function(b){var m=C.members.filter(function(x){return x.baris==b});if(!m.length)return;var r=document.createElement("div");r.className="r";m.forEach(function(x){var n=document.createElement("div");n.className="n";var a=document.createElement("div");a.className="av";if(x.foto){var im=document.createElement("img");im.src=x.foto;im.alt="";im.style.cssText="width:100%;height:100%;object-fit:cover";a.appendChild(im);a.style.overflow="hidden"}else a.textContent=(x.nama||"?").trim().charAt(0).toUpperCase();var bb=document.createElement("b");bb.textContent=x.nama;var sm=document.createElement("small");sm.textContent=x.jabatan;n.append(a,bb,sm);r.appendChild(n)});o.appendChild(r)})}
+function drawExtra(){var X=C.tx||{};document.querySelectorAll("[data-k]").forEach(function(e){var v=X[e.dataset.k];if(v)e.textContent=v});
+if(C.visi)$("visi_t").textContent=C.visi;
+if(Array.isArray(C.misi)&&C.misi.length){var u=$("misi_l");u.innerHTML="";C.misi.forEach(function(t){var li=document.createElement("li");li.textContent=t;u.appendChild(li)})}
+if(Array.isArray(C.stats)&&C.stats.length){var st=$("stats");st.innerHTML="";C.stats.forEach(function(x){if(!x.n&&!x.l)return;var d=document.createElement("div");d.className="stat";var b=document.createElement("b");b.textContent=x.n;var sp=document.createElement("span");sp.textContent=x.l;d.append(b,sp);st.appendChild(d)})}
+if(C.c1)document.documentElement.style.setProperty("--c1",C.c1);if(C.c2)document.documentElement.style.setProperty("--c2",C.c2)}
 function render(){
-document.title=C.title;drawActs();drawOrg();
+document.title=C.title;drawExtra();drawActs();drawOrg();
 document.querySelectorAll("[data-t=title]").forEach(function(e){e.textContent=C.title});
 document.querySelectorAll("[data-t=tagline]").forEach(function(e){e.textContent=C.tagline});
 document.querySelectorAll("[data-logo]").forEach(function(e){e.innerHTML=C.logo?'<img alt="Logo OSIS" src="'+C.logo+'">':"OSIS"});
