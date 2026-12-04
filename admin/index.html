@@ -51,7 +51,7 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <div id="app" style="display:none">
 <header><h1>Panel Admin OSIS</h1><div><a class="bt g" href="/" target="_blank">Lihat Situs</a> <button class="bt g" id="out">Keluar</button></div></header>
 <div class="w">
-<div class="tabs"><button class="bt on" data-p="p1">Umum</button><button class="bt" data-p="p2">Agenda &amp; Kegiatan</button><button class="bt" data-p="p5">Anggota</button><button class="bt" data-p="p3">Dokumentasi</button><button class="bt" data-p="p4">Aduan</button></div>
+<div class="tabs"><button class="bt on" data-p="p1">Umum</button><button class="bt" data-p="p2">Agenda &amp; Kegiatan</button><button class="bt" data-p="p5">Anggota</button><button class="bt" data-p="p6">Visi &amp; Misi</button><button class="bt" data-p="p3">Dokumentasi</button><button class="bt" data-p="p7">Teks &amp; Warna</button><button class="bt" data-p="p4">Aduan</button></div>
 
 <div class="p on" id="p1"><div class="card">
 <label>Nama OSIS<input id="g_t"></label>
@@ -75,6 +75,21 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <button class="bt sv" style="margin-top:14px">Simpan keterangan</button></div>
 <div class="card"><h3 style="margin-top:0">Kartu bawaan galeri</h3><p style="color:var(--mut);font-size:14px">Kartu berwarna ini tampil di galeri selama belum ada foto yang diunggah.</p><div id="tl"></div><button class="bt g" id="ta">+ Tambah kartu</button> <button class="bt sv">Simpan</button></div></div>
 
+<div class="p" id="p6"><div class="card">
+<label>Visi<textarea id="v_t" rows="4"></textarea></label>
+<h3 style="margin-bottom:0">Misi</h3><div id="vl"></div>
+<button class="bt g" id="va">+ Tambah misi</button>
+<h3 style="margin-bottom:0">Angka di beranda</h3><p style="color:var(--mut);font-size:14px;margin:4px 0 10px">Maksimal 6. Kosongkan keduanya untuk menyembunyikan.</p><div id="sl"></div>
+<button class="bt g" id="sa">+ Tambah angka</button> <button class="bt sv">Simpan</button>
+</div></div>
+
+<div class="p" id="p7"><div class="card">
+<h3 style="margin-top:0">Warna utama</h3>
+<div class="ro" style="align-items:center"><label style="margin:0">Warna 1 <input id="c_1" type="color" style="width:64px;padding:2px"></label><label style="margin:0">Warna 2 <input id="c_2" type="color" style="width:64px;padding:2px"></label><button class="bt g" id="c_r">Kembalikan</button></div>
+<h3>Teks di halaman utama</h3><p style="color:var(--mut);font-size:14px;margin:4px 0 0">Kosongkan kolom untuk memakai teks bawaan.</p>
+<div id="xl"></div><button class="bt sv" style="margin-top:14px">Simpan</button>
+</div></div>
+
 <div class="p" id="p4"><div id="inbox"></div><button class="bt g" id="ar">Muat ulang</button></div>
 </div></div>
 <div id="msg"></div>
@@ -94,8 +109,32 @@ $("out").onclick=function(){try{sessionStorage.removeItem("pw")}catch(x){}locati
 try{var sp=sessionStorage.getItem("pw");if(sp){PW=sp;api({a:"login"}).then(start).catch(function(){})}}catch(x){}
 
 function start(){$("lg").style.display="none";$("app").style.display="block";
-fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();if(!Array.isArray(site.acts))site.acts=[];if(!site.tiles)site.tiles=DEFT.slice();if(!site.captions)site.captions={};photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(function(){var f=document.activeElement;if(f&&$("inbox").contains(f))return;loadAd()},30000)})}
-function draw(){$("g_t").value=site.title;$("g_g").value=site.tagline;$("g_i").value=site.ig;logo();acts();members();tiles();drawPh()}
+fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();if(!Array.isArray(site.acts))site.acts=[];if(!site.tiles)site.tiles=DEFT.slice();if(!site.captions)site.captions={};if(!site.visi)site.visi=DEFV;if(!Array.isArray(site.misi)||!site.misi.length)site.misi=DEFMS.slice();if(!Array.isArray(site.stats)||!site.stats.length)site.stats=JSON.parse(JSON.stringify(DEFST));if(!site.tx||typeof site.tx!=="object")site.tx={};photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(function(){var f=document.activeElement;if(f&&$("inbox").contains(f))return;loadAd()},30000)})}
+var DEFV="Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.",
+DEFMS=["Menumbuhkan semangat kebersamaan dan disiplin siswa.","Menyelenggarakan kegiatan yang positif dan bermanfaat.","Menampung dan menindaklanjuti aspirasi siswa.","Menjalin kerja sama dengan guru dan pihak sekolah.","Mengembangkan bakat dan minat siswa."],
+DEFST=[{n:"6",l:"Seksi Kegiatan"},{n:"20+",l:"Program Kerja"},{n:"100%",l:"Aspirasi Didengar"}],
+DEFX=[["nav_visi","Menu: Visi & Misi","Visi & Misi"],["nav_struktur","Menu: Struktur","Struktur"],["nav_kegiatan","Menu: Kegiatan","Kegiatan"],["nav_dok","Menu: Dokumentasi","Dokumentasi"],["nav_ig","Menu: Instagram","Instagram"],["nav_aduan","Menu: Aduan","Aduan"],
+["btn_aduan","Tombol atas: Aduan","Sampaikan Aduan"],["btn_ig","Tombol atas: Instagram","Ikuti Instagram"],
+["eb_visi","Visi & Misi: label kecil","Tentang Kami"],["h_visi","Visi & Misi: judul","Visi & Misi"],["visi_h","Judul kotak Visi","Visi"],["misi_h","Judul kotak Misi","Misi"],
+["eb_struktur","Struktur: label kecil","Pengurus"],["h_struktur","Struktur: judul","Struktur Organisasi"],
+["eb_kegiatan","Kegiatan: label kecil","Program Kerja"],["h_kegiatan","Kegiatan: judul","Kegiatan"],
+["eb_dok","Dokumentasi: label kecil","Galeri"],["h_dok","Dokumentasi: judul","Dokumentasi"],
+["ig_eb","Instagram: label kecil","Media Sosial"],["ig_h","Instagram: judul","Ikuti kami di Instagram"],["ig_p","Instagram: deskripsi","Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.",1],["ig_btn","Instagram: tombol","Kunjungi Instagram →"],
+["ad_eb","Aduan: label kecil","Suara Siswa"],["ad_h","Aduan: judul","Halaman Aduan"],["ad_note","Aduan: catatan di bawah form","Aduan hanya dapat dibaca oleh admin OSIS.",1],["ad_cek","Aduan: judul cek balasan","Cek Balasan Aduan"]];
+function vm(){$("v_t").value=site.visi;var l=$("vl");l.innerHTML="";site.misi.forEach(function(t,i){
+var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.misi.length)return;var x=site.misi[i];site.misi[i]=site.misi[j];site.misi[j]=x;vm()}};
+var f=inp("Isi misi",t,function(v){site.misi[i]=v},"textarea");f.style.flex="1";f.style.marginTop="0";
+l.appendChild(el("div",{className:"ro",style:"margin-bottom:8px"},[f,el("button",{className:"bt g",textContent:"↑",onclick:mv(-1)}),el("button",{className:"bt g",textContent:"↓",onclick:mv(1)}),el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.misi.splice(i,1);vm()}})]))});
+var s=$("sl");s.innerHTML="";site.stats.forEach(function(x,i){var a=inp("Angka (mis. 20+)",x.n,function(v){x.n=v}),b=inp("Keterangan",x.l,function(v){x.l=v});a.style.width="30%";a.style.marginTop="0";b.style.flex="1";b.style.marginTop="0";
+s.appendChild(el("div",{className:"ro",style:"margin-bottom:8px"},[a,b,el("button",{className:"bt r",textContent:"Hapus",onclick:function(){site.stats.splice(i,1);vm()}})]))})}
+$("v_t").oninput=function(){site.visi=this.value};
+$("va").onclick=function(){site.misi.push("");vm()};
+$("sa").onclick=function(){if(site.stats.length>=6)return msg("Maksimal 6 angka",1);site.stats.push({n:"",l:""});vm()};
+function xt(){var l=$("xl");l.innerHTML="";DEFX.forEach(function(d){var e=el(d[3]?"textarea":"input",{placeholder:d[2],value:site.tx[d[0]]||""});if(d[3])e.rows=2;e.oninput=function(){site.tx[d[0]]=e.value};l.appendChild(el("label",{textContent:d[1]},[e]))});
+$("c_1").value=site.c1||"#00a3a3";$("c_2").value=site.c2||"#006d77"}
+$("c_1").oninput=function(){site.c1=this.value};$("c_2").oninput=function(){site.c2=this.value};
+$("c_r").onclick=function(){site.c1="";site.c2="";xt()};
+function draw(){$("g_t").value=site.title;$("g_g").value=site.tagline;$("g_i").value=site.ig;logo();acts();members();tiles();drawPh();vm();xt()}
 function logo(){var p=$("g_p");p.style.display=site.logo?"block":"none";p.src=site.logo||""}
 $("g_t").oninput=function(){site.title=this.value};$("g_g").oninput=function(){site.tagline=this.value};$("g_i").oninput=function(){site.ig=this.value};
 $("g_l").onchange=function(e){var f=e.target.files[0];if(f)shrink(f,300,true).then(function(d){site.logo=d;logo();msg("Logo dipilih. Klik Simpan.")})};
