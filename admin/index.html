@@ -36,6 +36,11 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 .ph b{position:absolute;top:6px;right:6px;background:#e11d48;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .msgc small{color:var(--mut)}
 .msgc p{white-space:pre-wrap;margin:8px 0}
+.cb{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto;margin:10px 0}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.m small{display:block;opacity:.7;font-size:11px;margin-top:3px}
+.m.a{align-self:flex-end;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.m.c{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:#fff;padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 #lg{max-width:380px;margin:12vh auto 0}
 .lgp{width:88px;height:88px;border:1px solid var(--line);border-radius:50%;object-fit:contain;background:#fff;display:block;margin-top:8px}
@@ -86,6 +91,12 @@ label{font-weight:600;font-size:14px;display:block;margin-top:12px}
 <div class="p" id="p7"><div class="card">
 <h3 style="margin-top:0">Warna utama</h3>
 <div class="ro" style="align-items:center"><label style="margin:0">Warna 1 <input id="c_1" type="color" style="width:64px;padding:2px"></label><label style="margin:0">Warna 2 <input id="c_2" type="color" style="width:64px;padding:2px"></label><button class="bt g" id="c_r">Kembalikan</button></div>
+<h3>Suara notifikasi balasan</h3><p style="color:var(--mut);font-size:14px;margin:4px 0 0">Diputar di layar pengunjung saat admin membalas aduannya.</p>
+<label>Pilih suara<select id="s_p"><option value="off">Tanpa suara</option><option value="ding">Ding</option><option value="chime">Chime</option><option value="pop">Pop</option><option value="bell">Bel</option><option value="melodi">Melodi</option><option value="alarm">Beep tiga kali</option><option value="custom">File musik sendiri</option></select></label>
+<label>Volume<input id="s_v" type="range" min="0" max="1" step="0.05"></label>
+<label>File musik sendiri (mp3/ogg/wav, maks 250 KB, pakai klip pendek)<input id="s_f" type="file" accept="audio/*"></label>
+<p id="s_i" style="color:var(--mut);font-size:14px;margin:6px 0"></p>
+<p><button class="bt g" id="s_t" type="button">▶ Coba suara</button> <button class="bt g" id="s_d" type="button">Hapus file</button></p>
 <h3>Teks di halaman utama</h3><p style="color:var(--mut);font-size:14px;margin:4px 0 0">Kosongkan kolom untuk memakai teks bawaan.</p>
 <div id="xl"></div><button class="bt sv" style="margin-top:14px">Simpan</button>
 </div></div>
@@ -109,7 +120,7 @@ $("out").onclick=function(){try{sessionStorage.removeItem("pw")}catch(x){}locati
 try{var sp=sessionStorage.getItem("pw");if(sp){PW=sp;api({a:"login"}).then(start).catch(function(){})}}catch(x){}
 
 function start(){$("lg").style.display="none";$("app").style.display="block";
-fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();if(!Array.isArray(site.acts))site.acts=[];if(!site.tiles)site.tiles=DEFT.slice();if(!site.captions)site.captions={};if(!site.visi)site.visi=DEFV;if(!Array.isArray(site.misi)||!site.misi.length)site.misi=DEFMS.slice();if(!Array.isArray(site.stats)||!site.stats.length)site.stats=JSON.parse(JSON.stringify(DEFST));if(!site.tx||typeof site.tx!=="object")site.tx={};photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(function(){var f=document.activeElement;if(f&&$("inbox").contains(f))return;loadAd()},30000)})}
+fetch("/api/app?a=site").then(function(r){return r.json()}).then(function(d){if(d.site)site=d.site;if(!site.members)site.members=DEFM.slice();if(!Array.isArray(site.acts))site.acts=[];if(!site.tiles)site.tiles=DEFT.slice();if(!site.captions)site.captions={};if(!site.visi)site.visi=DEFV;if(!Array.isArray(site.misi)||!site.misi.length)site.misi=DEFMS.slice();if(!Array.isArray(site.stats)||!site.stats.length)site.stats=JSON.parse(JSON.stringify(DEFST));if(!site.tx||typeof site.tx!=="object")site.tx={};if(!site.snd||typeof site.snd!=="object")site.snd={p:"chime",v:.7,f:""};photos=d.photos||[]}).catch(function(){}).then(function(){draw();loadAd();setInterval(function(){var f=document.activeElement;if(f&&$("inbox").contains(f))return;loadAd()},10000)})}
 var DEFV="Mewujudkan OSIS yang aktif, kreatif, berintegritas, dan menjadi wadah aspirasi seluruh siswa SKB 11 Manggarai.",
 DEFMS=["Menumbuhkan semangat kebersamaan dan disiplin siswa.","Menyelenggarakan kegiatan yang positif dan bermanfaat.","Menampung dan menindaklanjuti aspirasi siswa.","Menjalin kerja sama dengan guru dan pihak sekolah.","Mengembangkan bakat dan minat siswa."],
 DEFST=[{n:"6",l:"Seksi Kegiatan"},{n:"20+",l:"Program Kerja"},{n:"100%",l:"Aspirasi Didengar"}],
@@ -120,7 +131,19 @@ DEFX=[["nav_visi","Menu: Visi & Misi","Visi & Misi"],["nav_struktur","Menu: Stru
 ["eb_kegiatan","Kegiatan: label kecil","Program Kerja"],["h_kegiatan","Kegiatan: judul","Kegiatan"],
 ["eb_dok","Dokumentasi: label kecil","Galeri"],["h_dok","Dokumentasi: judul","Dokumentasi"],
 ["ig_eb","Instagram: label kecil","Media Sosial"],["ig_h","Instagram: judul","Ikuti kami di Instagram"],["ig_p","Instagram: deskripsi","Lihat kegiatan terbaru, pengumuman, dan keseruan OSIS SKB 11 Manggarai.",1],["ig_btn","Instagram: tombol","Kunjungi Instagram →"],
-["ad_eb","Aduan: label kecil","Suara Siswa"],["ad_h","Aduan: judul","Halaman Aduan"],["ad_note","Aduan: catatan di bawah form","Aduan hanya dapat dibaca oleh admin OSIS.",1],["ad_cek","Aduan: judul cek balasan","Cek Balasan Aduan"]];
+["ad_eb","Aduan: label kecil","Suara Siswa"],["ad_h","Aduan: judul","Halaman Aduan"],["ad_note","Aduan: catatan di bawah form","Aduan hanya dapat dibaca oleh admin OSIS.",1],["ad_cek","Aduan: judul buka chat dengan kode","Cek Balasan Aduan"],["notif_t","Notifikasi balasan: judul","Ada balasan dari admin OSIS"],["notif_b","Notifikasi balasan: isi","Buka halaman Aduan untuk membaca balasanmu.",1],["chat_done","Pesan saat aduan ditandai selesai","Aduanmu sudah ditandai selesai. Percakapan ditutup dan riwayat chat dihapus dari halaman ini. Terima kasih!",1],["chat_wait","Teks saat menunggu balasan","Menunggu balasan admin... halaman ini memeriksa balasan otomatis.",1]];
+var AC,CA,PRE={ding:[[880,0,.6]],chime:[[659,0,.35],[880,.18,.35],[1175,.36,.7]],pop:[[400,0,.12,"triangle"],[700,.08,.18,"triangle"]],bell:[[1319,0,1.1],[1976,0,.8]],melodi:[[523,0,.2],[659,.2,.2],[784,.4,.2],[1047,.6,.6]],alarm:[[880,0,.15,"square"],[880,.25,.15,"square"],[880,.5,.15,"square"]]};
+function tone(f,t0,d,ty,g){var o=AC.createOscillator(),n=AC.createGain(),t=AC.currentTime;o.type=ty||"sine";o.frequency.value=f;n.gain.setValueAtTime(.0001,t+t0);n.gain.exponentialRampToValueAtTime(g,t+t0+.02);n.gain.exponentialRampToValueAtTime(.0001,t+t0+d);o.connect(n);n.connect(AC.destination);o.start(t+t0);o.stop(t+t0+d+.05)}
+function ctx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function unlockSnd(c){ctx();try{if(c&&c.p==="custom"&&c.f){CA=new Audio(c.f);CA.volume=0;var r=CA.play();if(r&&r.then)r.then(function(){CA.pause();CA.currentTime=0}).catch(function(){})}}catch(e){}}
+function snd(c,pv){c=c||{};if(c.p==="off")return;var v=Math.min(1,Math.max(0,c.v==null?.7:+c.v));
+try{if(c.p==="custom"&&c.f){var a=(!pv&&CA&&CA.src===c.f)?CA:new Audio(c.f);a.volume=v;a.currentTime=0;var r=a.play();if(r&&r.catch)r.catch(function(){});return}
+ctx();(PRE[c.p]||PRE.chime).forEach(function(n){tone(n[0],n[1],n[2],n[3],Math.max(.002,.3*v))})}catch(e){}}
+function sndUi(){var c=site.snd;$("s_p").value=c.p;$("s_v").value=c.v;$("s_i").textContent=c.f?"File musik sendiri sudah terpasang.":"Belum ada file musik sendiri."}
+$("s_p").onchange=function(){site.snd.p=this.value};$("s_v").oninput=function(){site.snd.v=+this.value};
+$("s_t").onclick=function(){unlockSnd(site.snd);snd(site.snd,1)};
+$("s_d").onclick=function(){site.snd.f="";if(site.snd.p==="custom")site.snd.p="chime";sndUi()};
+$("s_f").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>250000)return msg("File terlalu besar (maks 250 KB)",1);var r=new FileReader();r.onload=function(){site.snd.f=r.result;site.snd.p="custom";sndUi();msg("File dipilih. Klik Coba suara lalu Simpan.")};r.readAsDataURL(f)};
 function vm(){$("v_t").value=site.visi;var l=$("vl");l.innerHTML="";site.misi.forEach(function(t,i){
 var mv=function(d){return function(){var j=i+d;if(j<0||j>=site.misi.length)return;var x=site.misi[i];site.misi[i]=site.misi[j];site.misi[j]=x;vm()}};
 var f=inp("Isi misi",t,function(v){site.misi[i]=v},"textarea");f.style.flex="1";f.style.marginTop="0";
@@ -130,7 +153,7 @@ s.appendChild(el("div",{className:"ro",style:"margin-bottom:8px"},[a,b,el("butto
 $("v_t").oninput=function(){site.visi=this.value};
 $("va").onclick=function(){site.misi.push("");vm()};
 $("sa").onclick=function(){if(site.stats.length>=6)return msg("Maksimal 6 angka",1);site.stats.push({n:"",l:""});vm()};
-function xt(){var l=$("xl");l.innerHTML="";DEFX.forEach(function(d){var e=el(d[3]?"textarea":"input",{placeholder:d[2],value:site.tx[d[0]]||""});if(d[3])e.rows=2;e.oninput=function(){site.tx[d[0]]=e.value};l.appendChild(el("label",{textContent:d[1]},[e]))});
+function xt(){sndUi();var l=$("xl");l.innerHTML="";DEFX.forEach(function(d){var e=el(d[3]?"textarea":"input",{placeholder:d[2],value:site.tx[d[0]]||""});if(d[3])e.rows=2;e.oninput=function(){site.tx[d[0]]=e.value};l.appendChild(el("label",{textContent:d[1]},[e]))});
 $("c_1").value=site.c1||"#00a3a3";$("c_2").value=site.c2||"#006d77"}
 $("c_1").oninput=function(){site.c1=this.value};$("c_2").oninput=function(){site.c2=this.value};
 $("c_r").onclick=function(){site.c1="";site.c2="";xt()};
@@ -164,10 +187,19 @@ l.appendChild(el("div",{className:"ro",style:"margin-bottom:8px"},[f,el("button"
 $("ta").onclick=function(){site.tiles.push("");tiles()};
 $("ph_f").onchange=function(e){var fs=Array.prototype.slice.call(e.target.files);e.target.value="";
 fs.reduce(function(p,f){return p.then(function(){return shrink(f,900,false)}).then(function(d){return api({a:"addphoto",img:d})}).then(function(r){photos.unshift(r.id);drawPh();msg("Foto terunggah ✓")}).catch(function(x){msg(x.message,1)})},Promise.resolve())};
-function loadAd(){var b=$("inbox");api({a:"aduanlist"}).then(function(r){var L=Array.isArray(r.list)?r.list:[];document.querySelector("[data-p=p4]").textContent="Aduan ("+L.length+")";b.innerHTML="";
+var DR={};
+function thread(x){if(Array.isArray(x.msgs))return x.msgs;var m=[{f:"c",x:x.isi||"",t:x.t}];if(x.balasan)m.push({f:"a",x:x.balasan,t:x.tb||x.t});return m}
+function loadAd(){var b=$("inbox");api({a:"aduanlist"}).then(function(r){var L=(Array.isArray(r.list)?r.list:[]).filter(Boolean);L=L.filter(function(x){return !x.done}).concat(L.filter(function(x){return x.done}));
+document.querySelector("[data-p=p4]").textContent="Aduan ("+L.filter(function(x){return !x.done}).length+")";b.innerHTML="";
 if(!L.length){b.appendChild(el("p",{className:"card",textContent:"Belum ada aduan."}));return}
-L.forEach(function(x,i){try{x=x||{};var d=new Date(x.t);var ta=el("textarea",{rows:2,placeholder:"Tulis balasan untuk aduan ini...",value:x.balasan||""});ta.style.marginTop="6px";
-var sb=el("button",{className:"bt",textContent:x.balasan?"Perbarui balasan":"Kirim balasan",onclick:function(){api({a:"reply",id:x.id,balasan:ta.value}).then(function(){msg("Balasan tersimpan ✓");loadAd()}).catch(function(e){msg(e.message,1)})}});b.appendChild(el("div",{className:"card msgc"},[el("b",{textContent:String(x.nama||"Anonim")+" · "+String(x.kat||"-")+(x.balasan?" · ✓ Dibalas":"")}),el("br"),el("small",{textContent:isNaN(d)?"":d.toLocaleString("id-ID")+" · Kode: "+String(x.kode||"-")}),el("p",{textContent:String(x.isi||"")}),ta,el("div",{className:"ro"},[sb,el("button",{className:"bt r",textContent:"Hapus",onclick:function(){if(confirm("Hapus aduan ini?"))api({a:"deladuan",id:x.id}).then(loadAd)}})])]))}catch(e){b.appendChild(el("p",{className:"card",textContent:"Aduan nomor "+(i+1)+" gagal ditampilkan: "+e.message}))}})
+L.forEach(function(x,i){try{var d=new Date(x.t),ms=thread(x),last=ms[ms.length-1]||{};
+var box=el("div",{className:"cb"});ms.forEach(function(m){var mm=el("div",{className:"m "+m.f,textContent:String(m.x||"")});mm.appendChild(el("small",{textContent:(m.f=="a"?"Admin":String(x.nama||"Anonim"))+" \u00B7 "+new Date(m.t).toLocaleString("id-ID")}));box.appendChild(mm)});
+var ta=el("textarea",{rows:2,placeholder:"Tulis balasan...",value:DR[x.id]||""});ta.style.marginTop="6px";ta.oninput=function(){DR[x.id]=ta.value};
+var sb=el("button",{className:"bt",textContent:"Kirim balasan",disabled:!!x.done,onclick:function(){var v=ta.value.trim();if(!v)return msg("Balasan kosong",1);api({a:"reply",id:x.id,balasan:v}).then(function(){DR[x.id]="";msg("Terkirim \u2713");loadAd()}).catch(function(e){msg(e.message,1)})}});
+var db=el("button",{className:"bt g",textContent:x.done?"Buka lagi":"\u2714 Tandai selesai",onclick:function(){if(!x.done&&!confirm("Tandai selesai? Chat akan otomatis hilang dari layar pengirim."))return;api({a:"done",id:x.id,done:!x.done}).then(loadAd).catch(function(e){msg(e.message,1)})}});
+var st=x.done?" \u00B7 \u2714 Selesai":(last.f=="c"?" \u00B7 \u25CF Perlu dibalas":"");
+b.appendChild(el("div",{className:"card msgc",style:x.done?"opacity:.65":""},[el("b",{textContent:String(x.nama||"Anonim")+" \u00B7 "+String(x.kat||"-")+st}),el("br"),el("small",{textContent:isNaN(d)?"":d.toLocaleString("id-ID")+" \u00B7 Kode: "+String(x.kode||"-")}),box,ta,el("div",{className:"ro"},[sb,db,el("button",{className:"bt r",textContent:"Hapus",onclick:function(){if(confirm("Hapus aduan ini?"))api({a:"deladuan",id:x.id}).then(loadAd)}})])]));
+setTimeout(function(){box.scrollTop=box.scrollHeight},0)}catch(e){b.appendChild(el("p",{className:"card",textContent:"Aduan nomor "+(i+1)+" gagal ditampilkan: "+e.message}))}})
 }).catch(function(x){b.innerHTML="";b.appendChild(el("p",{className:"card",textContent:"Gagal memuat aduan: "+x.message}));msg(x.message,1)})}
 $("ar").onclick=loadAd;
 document.querySelectorAll(".tabs .bt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs .bt").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".p").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$(b.dataset.p).classList.add("on");if(b.dataset.p==="p4")loadAd()}});
