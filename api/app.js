@@ -66,12 +66,21 @@ module.exports = async (req, res) => {
       const logo = typeof s.logo === "string" && /^data:image\//.test(s.logo) && s.logo.length < 400000 ? s.logo : "";
       const members = Array.isArray(s.members) ? s.members.slice(0, 80).map(x => ({ nama: S(x.nama, 80), jabatan: S(x.jabatan, 60), baris: Math.min(5, Math.max(1, parseInt(x.baris) || 4)), foto: typeof x.foto === "string" && /^data:image\//.test(x.foto) && x.foto.length < 60000 ? x.foto : "" })) : undefined;
       const tiles = Array.isArray(s.tiles) ? s.tiles.slice(0, 24).map(t => S(t, 40)) : undefined;
+      const visi = S(s.visi, 800);
+      const misi = Array.isArray(s.misi) ? s.misi.slice(0, 20).map(t => S(t, 300)).filter(Boolean) : undefined;
+      const stats = Array.isArray(s.stats) ? s.stats.slice(0, 6).map(x => ({ n: S(x && x.n, 12), l: S(x && x.l, 40) })) : undefined;
+      let tx;
+      if (s.tx && typeof s.tx === "object") {
+        tx = {};
+        Object.keys(s.tx).slice(0, 60).forEach(k => { const v = S(s.tx[k], 400); const kk = S(k, 30).replace(/[^a-z0-9_]/gi, ""); if (v && kk) tx[kk] = v; });
+      }
+      const hex = v => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v : "";
       let captions;
       if (s.captions && typeof s.captions === "object") {
         captions = {};
         Object.keys(s.captions).slice(0, 120).forEach(k => { const v = S(s.captions[k], 80); if (v) captions[S(k, 40)] = v; });
       }
-      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members, tiles, captions });
+      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members, tiles, captions, visi, misi, stats, tx, c1: hex(s.c1), c2: hex(s.c2) });
       return res.json({ ok: 1 });
     }
     if (a === "addphoto") {
