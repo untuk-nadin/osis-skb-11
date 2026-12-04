@@ -1,0 +1,7 @@
+{
+  "name": "osis-skb-11",
+  "private": true,
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

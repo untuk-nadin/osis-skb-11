@@ -223,18 +223,22 @@ function unlockSnd(c){ctx();try{if(c&&c.p==="custom"&&c.f){CA=new Audio(c.f);CA.
 function snd(c,pv){c=c||{};if(c.p==="off")return;var v=Math.min(1,Math.max(0,c.v==null?.7:+c.v));
 try{if(c.p==="custom"&&c.f){var a=(!pv&&CA&&CA.src===c.f)?CA:new Audio(c.f);a.volume=v;a.currentTime=0;var r=a.play();if(r&&r.catch)r.catch(function(){});return}
 ctx();(PRE[c.p]||PRE.chime).forEach(function(n){tone(n[0],n[1],n[2],n[3],Math.max(.002,.3*v))})}catch(e){}}
-var CH={k:"",m:[],na:0,tm:0},NT="";
+var CH={k:"",m:[],na:0,tm:0},NT="",PUSH=false,NP=null;
 function X(k,d){return (C.tx&&C.tx[k])||d}
 function post(b){return fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal");return j})})}
 function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},6000)}
 $("toast").onclick=function(){this.classList.remove("on");location.hash="#aduan"};
-function askNotif(){unlockSnd(C.snd);try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
-function notify(){snd(C.snd);var t=X("notif_t","Ada balasan dari admin OSIS"),b=X("notif_b","Buka halaman Aduan untuk membaca balasanmu.");toast(t+" — "+b);try{if(window.Notification&&Notification.permission==="granted"&&document.hidden)new Notification(t,{body:b})}catch(e){}if(document.hidden&&!NT){NT=document.title;document.title="\uD83D\uDCAC "+t}}
+function askNotif(){unlockSnd(C.snd);try{if(window.Notification){NP=Notification.permission==="default"?new Promise(function(ok){var r=Notification.requestPermission(ok);if(r&&r.then)r.then(ok)}):Promise.resolve(Notification.permission)}}catch(e){}}
+function b64(s){var p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function ensurePush(k){if(!("serviceWorker" in navigator)||!("PushManager" in window)||!window.Notification)return;(NP||Promise.resolve(Notification.permission)).then(function(p){if(p!=="granted")return;
+return navigator.serviceWorker.register("/sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(reg){return fetch("/api/app?a=vapid").then(function(r){return r.json()}).then(function(j){if(!j.key)throw 0;return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(j.key)})})})}).then(function(s){PUSH=true;return post({a:"sub",kode:k,sub:s.toJSON()})})}).catch(function(){})}
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.t==="push")poll()});
+function notify(){snd(C.snd);var t=X("notif_t","Ada balasan dari admin OSIS"),b=X("notif_b","Buka halaman Aduan untuk membaca balasanmu.");toast(t+" — "+b);try{if(window.Notification&&Notification.permission==="granted"&&document.hidden&&!PUSH)new Notification(t,{body:b})}catch(e){}if(document.hidden&&!NT){NT=document.title;document.title="\uD83D\uDCAC "+t}}
 document.addEventListener("visibilitychange",function(){if(!document.hidden){if(NT){document.title=NT;NT=""}poll()}});
 function drawChat(){var b=$("cb"),near=b.scrollHeight-b.scrollTop-b.clientHeight<80;b.innerHTML="";CH.m.forEach(function(m){var d=document.createElement("div");d.className="m "+m.f;d.textContent=m.x;var s=document.createElement("small");s.textContent=(m.f=="a"?"Admin":"Kamu")+" \u00B7 "+new Date(m.t).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});d.appendChild(s);b.appendChild(d)});
 if(!CH.m.some(function(m){return m.f=="a"})){var w=document.createElement("p");w.className="note";w.style.textAlign="center";w.textContent=X("chat_wait","Menunggu balasan admin... halaman ini memeriksa balasan otomatis.");b.appendChild(w)}if(near)b.scrollTop=b.scrollHeight}
 function nA(m){return m.filter(function(x){return x.f=="a"}).length}
-function startChat(k,kat,m){CH.k=k;CH.m=m;CH.na=nA(m);$("ct").textContent="Chat aduan \u00B7 Kode "+k+(kat?" \u00B7 "+kat:"");$("chat").style.display="block";$("fc").style.display="none";$("kc").style.display="none";drawChat();$("cb").scrollTop=1e9;clearInterval(CH.tm);CH.tm=setInterval(poll,6000)}
+function startChat(k,kat,m){CH.k=k;CH.m=m;CH.na=nA(m);$("ct").textContent="Chat aduan \u00B7 Kode "+k+(kat?" \u00B7 "+kat:"");$("chat").style.display="block";$("fc").style.display="none";$("kc").style.display="none";drawChat();$("cb").scrollTop=1e9;clearInterval(CH.tm);CH.tm=setInterval(poll,6000);ensurePush(k)}
 function endChat(t){clearInterval(CH.tm);CH.k="";CH.m=[];CH.na=0;$("chat").style.display="none";$("fc").style.display="";$("kc").style.display="";$("as").textContent=t||X("ad_note","Aduan hanya dapat dibaca oleh admin OSIS.");if(t)toast(t)}
 function poll(){if(!CH.k)return;var k=CH.k;post({a:"cek",kode:k}).then(function(j){if(k!==CH.k)return;if(j.done)return endChat(X("chat_done","Aduanmu sudah ditandai selesai. Percakapan ditutup dan riwayat chat dihapus dari halaman ini. Terima kasih!"));
 var n=nA(j.msgs);if(j.msgs.length!==CH.m.length){CH.m=j.msgs;drawChat()}if(n>CH.na)notify();CH.na=n}).catch(function(e){if(/tidak ditemukan/.test(e.message))endChat("Aduan ini sudah tidak tersedia.")})}
