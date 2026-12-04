@@ -11,6 +11,7 @@ async function R(...c) {
 const get = async (k, d) => { const v = await R("GET", k); return v ? JSON.parse(v) : d; };
 const set = (k, v) => R("SET", k, JSON.stringify(v));
 const S = (v, n) => String(v || "").slice(0, n);
+const mOf = x => Array.isArray(x.msgs) ? x.msgs : [{ f: "c", x: x.isi || "", t: x.t }].concat(x.balasan ? [{ f: "a", x: x.balasan, t: x.tb || x.t }] : []);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 module.exports = async (req, res) => {
@@ -43,7 +44,7 @@ module.exports = async (req, res) => {
       const al = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let kode = "";
       for (let i = 0; i < 6; i++) kode += al[Math.floor(Math.random() * al.length)];
-      l.unshift({ id: uid(), kode, t: Date.now(), nama: S(b.nama, 80) || "Anonim", kat: S(b.kat, 60), isi });
+      l.unshift({ id: uid(), kode, t: Date.now(), nama: S(b.nama, 80) || "Anonim", kat: S(b.kat, 60), isi, msgs: [{ f: "c", x: isi, t: Date.now() }] });
       await set("osis:aduan", l.slice(0, 500));
       return res.json({ ok: 1, kode });
     }
@@ -53,7 +54,27 @@ module.exports = async (req, res) => {
       const k = S(b.kode, 12).trim().toUpperCase();
       const x = k && (await get("osis:aduan", [])).find(y => y.kode === k);
       if (!x) return res.status(404).json({ error: "Kode aduan tidak ditemukan" });
-      return res.json({ kat: x.kat, isi: x.isi, t: x.t, balasan: x.balasan || "", tb: x.tb || 0 });
+      if (x.done) return res.json({ done: 1, kat: x.kat });
+      return res.json({ kat: x.kat, msgs: mOf(x) });
+    }
+
+    // Public: kirim pesan lanjutan di chat aduan
+    if (a === "chat") {
+      const k = S(b.kode, 12).trim().toUpperCase();
+      const isi = S(b.isi, 1000).trim();
+      if (!isi) return res.status(400).json({ error: "Pesan kosong" });
+      const l = await get("osis:aduan", []);
+      const x = k && l.find(y => y.kode === k);
+      if (!x) return res.status(404).json({ error: "Kode aduan tidak ditemukan" });
+      if (x.done) return res.status(410).json({ error: "Aduan sudah selesai" });
+      const ms = mOf(x).slice();
+      if (ms.length >= 200) return res.status(400).json({ error: "Percakapan terlalu panjang" });
+      const last = ms[ms.length - 1];
+      if (last && last.f === "c" && Date.now() - last.t < 1500) return res.status(429).json({ error: "Terlalu cepat, tunggu sebentar" });
+      ms.push({ f: "c", x: isi, t: Date.now() });
+      x.msgs = ms;
+      await set("osis:aduan", l);
+      return res.json({ ok: 1, msgs: ms });
     }
 
     // Admin only
@@ -75,12 +96,18 @@ module.exports = async (req, res) => {
         Object.keys(s.tx).slice(0, 60).forEach(k => { const v = S(s.tx[k], 400); const kk = S(k, 30).replace(/[^a-z0-9_]/gi, ""); if (v && kk) tx[kk] = v; });
       }
       const hex = v => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v : "";
+      const sp = s.snd && typeof s.snd === "object" ? s.snd : {};
+      const snd = {
+        p: ["off", "ding", "chime", "pop", "bell", "melodi", "alarm", "custom"].includes(sp.p) ? sp.p : "chime",
+        v: Math.min(1, Math.max(0, Number(sp.v) || 0.7)),
+        f: typeof sp.f === "string" && /^data:audio\//.test(sp.f) && sp.f.length < 350000 ? sp.f : ""
+      };
       let captions;
       if (s.captions && typeof s.captions === "object") {
         captions = {};
         Object.keys(s.captions).slice(0, 120).forEach(k => { const v = S(s.captions[k], 80); if (v) captions[S(k, 40)] = v; });
       }
-      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members, tiles, captions, visi, misi, stats, tx, c1: hex(s.c1), c2: hex(s.c2) });
+      await set("osis:site", { title: S(s.title, 80), tagline: S(s.tagline, 200), ig: S(s.ig, 40).replace("@", ""), logo, acts, members, tiles, captions, visi, misi, stats, tx, snd, c1: hex(s.c1), c2: hex(s.c2) });
       return res.json({ ok: 1 });
     }
     if (a === "addphoto") {
@@ -103,8 +130,20 @@ module.exports = async (req, res) => {
       const l = await get("osis:aduan", []);
       const x = l.find(y => y.id === S(b.id, 40));
       if (!x) return res.status(404).json({ error: "Aduan tidak ditemukan" });
-      x.balasan = S(b.balasan, 2000).trim();
-      x.tb = x.balasan ? Date.now() : 0;
+      const v = S(b.balasan, 2000).trim();
+      if (!v) return res.status(400).json({ error: "Balasan kosong" });
+      if (x.done) return res.status(400).json({ error: "Aduan sudah selesai, buka lagi dulu" });
+      const ms = mOf(x).slice();
+      ms.push({ f: "a", x: v, t: Date.now() });
+      x.msgs = ms; x.balasan = v; x.tb = Date.now();
+      await set("osis:aduan", l);
+      return res.json({ ok: 1 });
+    }
+    if (a === "done") {
+      const l = await get("osis:aduan", []);
+      const x = l.find(y => y.id === S(b.id, 40));
+      if (!x) return res.status(404).json({ error: "Aduan tidak ditemukan" });
+      x.done = !!b.done; x.td = Date.now();
       await set("osis:aduan", l);
       return res.json({ ok: 1 });
     }
